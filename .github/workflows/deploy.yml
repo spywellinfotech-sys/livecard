@@ -75,7 +75,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p dist/app
-          curl -fsSL -o dist/app/LiveCard.apk https://github.com/spywellinfotech-sys/livecard-app/releases/download/vicard-latest/LiveCard-latest.apk && ls -la dist/app || rm -rf dist/app
+          curl -fsSL -o dist/app/LiveCard.apk https://github.com/spywellinfotech-sys/livecard-app/releases/download/vicard-latest/LiveCard-latest.apk && ls -la dist/app || rm -f dist/app/LiveCard.apk
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
