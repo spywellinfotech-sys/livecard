@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true   # a newer push replaces a deploy still waiting or building
 
 jobs:
   build:
@@ -30,6 +30,17 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - name: Restore link-preview cache (card screenshots and thumbnails)
+        uses: actions/cache@v4
+        with:
+          path: .ogcache
+          key: og-${{ github.run_id }}
+          restore-keys: og-
+      - name: Restore browser for screenshots
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-v1
       - name: Build
         env:
           VITE_SITE_URL: https://livecard.in
@@ -71,6 +82,12 @@ jobs:
           PY
           echo "livecard.in" > dist/CNAME
           [ -f dist/robots.txt ] || printf 'User-agent: *\nAllow: /\n' > dist/robots.txt
+      - name: Cache-busting and fresh-page check
+        env:
+          BUILD_ID: ${{ github.run_number }}-${{ github.sha }}
+        run: node scripts/bust-cache.cjs dist
+      - name: Safety check before publishing (stops the deploy on errors)
+        run: node scripts/check-dist.cjs dist
       - name: Latest app APK on livecard.in
         continue-on-error: true
         run: |
