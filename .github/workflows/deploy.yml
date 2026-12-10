@@ -92,7 +92,11 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p dist/app
-          curl -fsSL -o dist/app/LiveCard.apk https://github.com/spywellinfotech-sys/livecard-app/releases/download/vicard-latest/LiveCard-latest.apk && ls -la dist/app || rm -f dist/app/LiveCard.apk
+          V=$(curl -fsSL -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/spywellinfotech-sys/livecard-app/releases/tags/vicard-latest | python3 -c 'import json,sys,re;m=re.search(r"1\.0\.(\d+)",json.load(sys.stdin).get("name",""));print(m.group(1) if m else "")') || V=""
+          if curl -fsSL -o dist/app/LiveCard.apk https://github.com/spywellinfotech-sys/livecard-app/releases/download/vicard-latest/LiveCard-latest.apk; then
+            [ -n "$V" ] && echo "{\"v\":$V}" > dist/app/v.json
+            ls -la dist/app; cat dist/app/v.json || true
+          else rm -f dist/app/LiveCard.apk; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
