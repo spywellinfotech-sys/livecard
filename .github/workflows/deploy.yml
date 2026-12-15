@@ -82,6 +82,26 @@ jobs:
           PY
           echo "livecard.in" > dist/CNAME
           [ -f dist/robots.txt ] || printf 'User-agent: *\nAllow: /\n' > dist/robots.txt
+      - name: LiveCard app signing key on app links (new private key, once it exists)
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, ssl, urllib.request, base64, re
+          p = 'dist/.well-known/assetlinks.json'
+          try:
+              pem = urllib.request.urlopen('https://raw.githubusercontent.com/spywellinfotech-sys/livecard-app/main/ci/signing/new_cert.pem', timeout=20).read().decode()
+          except Exception as e:
+              print('no new app key yet:', e); raise SystemExit(0)
+          der = base64.b64decode(''.join(l for l in pem.splitlines() if l and not l.startswith('-----')))
+          fp = ':'.join('%02X' % b for b in hashlib.sha256(der).digest())
+          a = json.load(open(p))
+          for e in a:
+              t = e.get('target', {})
+              if t.get('package_name') == 'com.spywell.vicard' and fp not in t['sha256_cert_fingerprints']:
+                  t['sha256_cert_fingerprints'].append(fp)
+          open(p, 'w').write(json.dumps(a, separators=(',', ':')))
+          print(open(p).read())
+          PY
       - name: Cache-busting and fresh-page check
         env:
           BUILD_ID: ${{ github.run_number }}-${{ github.sha }}
