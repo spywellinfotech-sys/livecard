@@ -97,6 +97,14 @@ jobs:
             [ -n "$V" ] && echo "{\"v\":$V}" > dist/app/v.json
             ls -la dist/app; cat dist/app/v.json || true
           else rm -f dist/app/LiveCard.apk; fi
+      - name: LiveCard Admin APK on livecard.in (separate admin app, branch admin-release of livecard-app)
+        continue-on-error: true
+        run: |
+          mkdir -p dist/app
+          B=https://raw.githubusercontent.com/spywellinfotech-sys/livecard-app/admin-release
+          if curl -fsSL -o dist/app/admin-v.json "$B/admin-v.json" && curl -fsSL -o dist/app/LiveCard-Admin.apk "$B/LiveCard-Admin.apk"; then
+            ls -la dist/app; cat dist/app/admin-v.json
+          else rm -f dist/app/admin-v.json dist/app/LiveCard-Admin.apk; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
