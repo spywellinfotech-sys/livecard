@@ -123,6 +123,8 @@ jobs:
           mkdir -p dist/app
           B=https://raw.githubusercontent.com/spywellinfotech-sys/livecard-app/admin-release
           if curl -fsSL -o dist/app/admin-v.json "$B/admin-v.json" && curl -fsSL -o dist/app/LiveCard-Admin.apk "$B/LiveCard-Admin.apk"; then
+            V=$(sed -nE 's/.*"v" *: *([0-9]+).*/\1/p' dist/app/admin-v.json)
+            [ -n "$V" ] && cp dist/app/LiveCard-Admin.apk "dist/app/LiveCard-Admin-v1.0.$V.apk"
             ls -la dist/app; cat dist/app/admin-v.json
           else rm -f dist/app/admin-v.json dist/app/LiveCard-Admin.apk; fi
       - uses: actions/upload-pages-artifact@v3
