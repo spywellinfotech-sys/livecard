@@ -1,0 +1,48 @@
+# Every few minutes: if a card was published or changed after the last livecard.in deploy started,
+# start a deploy, so its WhatsApp link preview (photo, name, title) is ready within minutes, not hours.
+name: Card preview watch
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: preview-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Start a deploy if a card changed since the last one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from datetime import datetime
+          B = 'https://rxhanrtoaplwphmwpgqg.supabase.co'; K = 'sb_publishable_C76zU42qscFbBnfOcn5Zew_1VcRcL4d'
+          T = os.environ['GH_TOKEN']; R = os.environ['REPO']
+          def get(u, h):
+              with urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=30) as r: return json.load(r)
+          gh = {'Authorization': 'Bearer ' + T, 'Accept': 'application/vnd.github+json', 'User-Agent': 'preview-watch'}
+          ts = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00'))
+          runs = get('https://api.github.com/repos/%s/actions/workflows/deploy.yml/runs?per_page=10' % R, gh)['workflow_runs']
+          busy = [r for r in runs if r['status'] in ('queued', 'in_progress', 'waiting', 'pending', 'requested')]
+          ok = [r for r in runs if r['conclusion'] == 'success']
+          last = max([ts(r['run_started_at'] or r['created_at']) for r in ok], default=None)
+          cards = get(B + '/rest/v1/studio_designs?status=eq.published&slug=not.is.null&select=updated_at&order=updated_at.desc&limit=1', {'apikey': K, 'Authorization': 'Bearer ' + K})
+          newest = ts(cards[0]['updated_at']) if cards else None
+          print('last deploy start:', last, '| newest card change:', newest, '| deploys running:', len(busy))
+          if busy: print('a deploy is already running'); raise SystemExit(0)
+          if newest is None or (last is not None and newest <= last): print('nothing new'); raise SystemExit(0)
+          req = urllib.request.Request('https://api.github.com/repos/%s/actions/workflows/deploy.yml/dispatches' % R, data=b'{"ref":"main"}', headers=dict(gh, **{'Content-Type': 'application/json'}), method='POST')
+          with urllib.request.urlopen(req, timeout=30) as r: print('deploy started:', r.status)
+          PY
