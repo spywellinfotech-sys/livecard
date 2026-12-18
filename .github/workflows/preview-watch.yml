@@ -1,5 +1,5 @@
-# Keeps WhatsApp link previews fresh: if a card was published or changed after the last livecard.in deploy started,
-# start a deploy, so the preview (photo, name, title) is ready within minutes, not hours.
+# Keeps WhatsApp link previews and the site code fresh: if a card was published or changed, or the website repo got a
+# new commit, after the last livecard.in deploy started, start a deploy, so the preview (photo, name, title) is ready within minutes, not hours.
 # GitHub runs short cron schedules only now and then, so each run keeps watching for about 50 minutes
 # (one light check a minute) and then starts the next run itself. The cron only restarts the chain if it ever stops.
 name: Card preview watch
@@ -47,8 +47,19 @@ jobs:
               last = max([ts(r['run_started_at'] or r['created_at']) for r in ok], default=None)
               cards = get(B + '/rest/v1/studio_designs?status=eq.published&slug=not.is.null&select=updated_at&order=updated_at.desc&limit=1', {'apikey': K, 'Authorization': 'Bearer ' + K})
               newest = ts(cards[0]['updated_at']) if cards else None
-              if busy or newest is None or (last is not None and newest <= last): return
-              print(time.strftime('%H:%M:%S'), 'card changed at', newest, 'after last deploy', last, '-> deploy started:', post('https://api.github.com/repos/%s/actions/workflows/deploy.yml/dispatches' % R))
+              # Dec 18 2026 (John): site code changes must go live at once, not at the 3-hourly deploy.
+              # A new commit on the website repo's main after the last deploy started also starts a deploy.
+              try:
+                  cm = get('https://api.github.com/repos/spywellinfotech-sys/SpyWell-InfoTech-website/commits/main', gh)
+                  code = ts(cm['commit']['committer']['date'])
+              except Exception as e:
+                  print('site commit check failed:', e); code = None
+              if busy: return
+              why = []
+              if newest is not None and (last is None or newest > last): why.append('card changed at %s' % newest)
+              if code is not None and (last is None or code > last): why.append('site code changed at %s' % code)
+              if not why: return
+              print(time.strftime('%H:%M:%S'), ', '.join(why), 'after last deploy', last, '-> deploy started:', post('https://api.github.com/repos/%s/actions/workflows/deploy.yml/dispatches' % R))
           end = time.time() + 50 * 60
           while time.time() < end:
               try: check()
