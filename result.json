@@ -1,0 +1,120 @@
+[
+ {
+  "p": "/store/",
+  "vw": 360,
+  "sw": 360,
+  "bw": 360,
+  "wide": [],
+  "imgs": [
+   {
+    "src": "pvc.webp",
+    "w": 330,
+    "h": 220,
+    "nw": 1000,
+    "nh": 667,
+    "fit": "cover"
+   },
+   {
+    "src": "nfc.webp",
+    "w": 330,
+    "h": 220,
+    "nw": 1000,
+    "nh": 667,
+    "fit": "cover"
+   }
+  ],
+  "text": "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़िटिंग कार्ड\n\nअपना असली PVC या NFC LiveCard मँगाएँ। आपकी जानकारी और आपका अपना QR कोड प्रिंट होगा, साथ में लाइफ़टाइम मेंबरशिप और ✔ Verified · Premium टैग"
+ },
+ {
+  "p": "/store/pvc-smart-card/",
+  "vw": 360,
+  "sw": 360,
+  "bw": 360,
+  "wide": [],
+  "imgs": [
+   {
+    "src": "pvc.webp",
+    "w": 330,
+    "h": 220,
+    "nw": 1000,
+    "nh": 667,
+    "fit": "cover"
+   },
+   {
+    "src": "nfc.webp",
+    "w": 330,
+    "h": 220,
+    "nw": 1000,
+    "nh": 667,
+    "fit": "cover"
+   }
+  ],
+  "text": "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PVC Smart Card\nLiveCard PVC Smart Card · LiveCard PVC स्मार्ट कार्ड\n₹499 · Lifetime Membership · कूरियर से डिलीवरी\n\nआपकी जानकारी और आपके अपने LiveCard Q"
+ },
+ {
+  "p": "/store/nfc-smart-card/",
+  "vw": 360,
+  "sw": 360,
+  "bw": 360,
+  "wide": [],
+  "imgs": [
+   {
+    "src": "nfc.webp",
+    "w": 330,
+    "h": 220,
+    "nw": 1000,
+    "nh": 667,
+    "fit": "cover"
+   },
+   {
+    "src": "pvc.webp",
+    "w": 330,
+    "h": 220,
+    "nw": 1000,
+    "nh": 667,
+    "fit": "cover"
+   }
+  ],
+  "text": "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NFC Smart Card\nLiveCard NFC Smart Card · LiveCard NFC स्मार्ट कार्ड\n₹999 · Lifetime Membership · कूरियर से डिलीवरी\n\nNFC + QR स्मार्ट विज़िटिंग कार्ड: फ़"
+ },
+ {
+  "p": "/studio/jobs/",
+  "vw": 360,
+  "sw": 360,
+  "bw": 360,
+  "wide": [],
+  "imgs": [],
+  "text": "💼 LiveCard Jobs\n← Studio\n💼 LiveCard Jobs जल्द आ रहा है।\n← वापस"
+ },
+ {
+  "p": "/",
+  "vw": 360,
+  "sw": 360,
+  "bw": 360,
+  "wide": [],
+  "imgs": [
+   {
+    "src": "hqdefault.jpg",
+    "w": 223,
+    "h": 397,
+    "nw": 480,
+    "nh": 360,
+    "fit": "cover"
+   },
+   {
+    "src": "banner.webp",
+    "w": 324,
+    "h": 183,
+    "nw": 1400,
+    "nh": 788,
+    "fit": "fill"
+   }
+  ],
+  "text": "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\nLogin\n☰\n🆓 Make Free Card\nIn 2 minutes, totally free\n💬 WhatsApp Us\nWe will make your card for you\nYOUR LIVE WORLD\nFree Digital Visiting Card & Mini W"
+ },
+ {
+  "f": ".github/phone-tests/infocard.html",
+  "vw": 360,
+  "sw": 360
+ }
+]
