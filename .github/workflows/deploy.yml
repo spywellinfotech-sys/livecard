@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true   # a newer push replaces a deploy still waiting or building
+  cancel-in-progress: false  # a running deploy finishes (its new cards go live); only the newest waiting one runs next
 
 jobs:
   build:
