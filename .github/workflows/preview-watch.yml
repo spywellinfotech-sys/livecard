@@ -1,7 +1,7 @@
 # Keeps WhatsApp link previews and the site code fresh: if a card was published or changed, or the website repo got a
 # new commit, after the last livecard.in deploy started, start a deploy, so the preview (photo, name, title) is ready within minutes, not hours.
 # GitHub runs short cron schedules only now and then, so each run keeps watching for about 50 minutes
-# (one light check a minute) and then starts the next run itself. The cron only restarts the chain if it ever stops.
+# (one light check every 30 seconds) and then starts the next run itself. The cron only restarts the chain if it ever stops.
 name: Card preview watch
 
 on:
@@ -47,6 +47,16 @@ jobs:
               last = max([ts(r['run_started_at'] or r['created_at']) for r in ok], default=None)
               cards = get(B + '/rest/v1/studio_designs?status=eq.published&slug=not.is.null&select=updated_at&order=updated_at.desc&limit=1', {'apikey': K, 'Authorization': 'Bearer ' + K})
               newest = ts(cards[0]['updated_at']) if cards else None
+              # 21 Dec 2026: mini store / product changes (and every card change) also mark 'rebuild_due' in the database
+              try:
+                  req = urllib.request.Request(B + '/rest/v1/rpc/lc_rebuild_due', data=b'{}', headers={'apikey': K, 'Authorization': 'Bearer ' + K, 'Content-Type': 'application/json'}, method='POST')
+                  with urllib.request.urlopen(req, timeout=30) as r: due = json.load(r)
+                  if due:
+                      d2 = datetime.fromisoformat(str(due).replace(' ', 'T').replace('Z', '+00:00'))
+                      if d2.tzinfo is None: from datetime import timezone; d2 = d2.replace(tzinfo=timezone.utc)
+                      if newest is None or d2 > newest: newest = d2
+              except Exception as e:
+                  print('rebuild_due check failed:', e)
               # Dec 18 2026 (John): site code changes must go live at once, not at the 3-hourly deploy.
               # A new commit on the website repo's main after the last deploy started also starts a deploy.
               try:
@@ -64,7 +74,7 @@ jobs:
           while time.time() < end:
               try: check()
               except Exception as e: print('check failed:', e)
-              time.sleep(60)
+              time.sleep(30)
           # hand over to the next run (only one run waits at a time because of the concurrency group)
           try:
               mine = get('https://api.github.com/repos/%s/actions/workflows/preview-watch.yml/runs?per_page=5' % R, gh)['workflow_runs']
