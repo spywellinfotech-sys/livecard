@@ -50,14 +50,16 @@ async function measure(pg, w) {
     const W = innerWidth, out = { over: document.documentElement.scrollWidth - W, wide: [], L: 1e9, R: -1e9 };
     const bs = getComputedStyle(document.body), bl = parseFloat(bs.paddingLeft) || 0, br = parseFloat(bs.paddingRight) || 0;
     const vis = (e) => { const s = getComputedStyle(e); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 };
+    const clipped = (e, rc) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p); if (ps.overflowX !== 'visible' || ps.overflow !== 'visible') { const pr = p.getBoundingClientRect(); if (rc.left >= pr.right - 1 || rc.right <= pr.left + 1) return true; if (rc.right > pr.right + 2) return false } } return false };
     const inFixed = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === 'fixed' || ps === 'sticky') return true } return false };
     for (const e of document.querySelectorAll('body *')) {
       const rc = e.getBoundingClientRect(); if (!rc.width || !rc.height || !vis(e)) continue;
       if (inFixed(e)) continue;
       if (rc.right <= 0 || rc.bottom <= 0 || rc.left >= W) continue; // hidden off-screen on purpose (spam trap, slide-out menu)
+      if (clipped(e, rc)) continue; // slides of a carousel etc. hidden by their own box
       if (rc.right > W + 2 && out.wide.length < 5) out.wide.push(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + '.' + String(e.className || '').split(' ')[0] + ' ' + Math.round(rc.right));
       const leaf = !e.children.length || /^(IMG|BUTTON|INPUT|SVG|CANVAS|IFRAME|VIDEO|TEXTAREA|SELECT|A)$/.test(e.tagName);
-      if (leaf && rc.top < innerHeight * 2.5 && rc.width < W * 0.98) { out.L = Math.min(out.L, rc.left - bl); out.R = Math.max(out.R, rc.right + br) }
+      if (leaf && rc.top < innerHeight * 2.5 && rc.width < W * 0.98) { out.L = Math.min(out.L, rc.left - bl); out.R = Math.max(out.R, rc.right + br); out.n = (out.n || 0) + 1 }
     }
     out.text = document.body.innerText.slice(0, 120);
     return out;
@@ -85,7 +87,7 @@ async function measure(pg, w) {
           await pg.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => { }); await pg.waitForTimeout(1500);
           const m = await measure(pg, w);
           if (m.over > 2) r.issues.push('स्क्रीन से ' + m.over + 'px चौड़ा: ' + m.wide.join(', '));
-          if (w >= 1024 && m.R > 0) { const lg = m.L, rg = w - m.R; if (Math.abs(lg - rg) > w * 0.12) r.issues.push('एक तरफ़ खिसका: बाएँ ' + Math.round(lg) + 'px, दाएँ ' + Math.round(rg) + 'px') }
+          if (w >= 1024 && m.R > 0 && m.n >= 6) { const lg = m.L, rg = w - m.R; if (Math.abs(lg - rg) > w * 0.12) r.issues.push('एक तरफ़ खिसका: बाएँ ' + Math.round(lg) + 'px, दाएँ ' + Math.round(rg) + 'px') }
           if (errs.length && pass === 'public') r.issues.push('JS: ' + errs[0]);
           r.text = m.text;
         } catch (e) { r.issues.push('नहीं खुला: ' + String(e.message || e).slice(0, 80)) }
