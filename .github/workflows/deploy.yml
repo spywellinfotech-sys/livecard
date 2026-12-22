@@ -163,13 +163,14 @@ jobs:
           import json, re, time, urllib.request, datetime
           KEY = '88568d594047cedb4400de619f163c6f'
           time.sleep(60)  # let GitHub Pages serve the new files
-          sm = urllib.request.urlopen('https://livecard.in/sitemap.xml', timeout=30).read().decode()
+          UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) LiveCardDeploy/1.0'}
+          sm = urllib.request.urlopen(urllib.request.Request('https://livecard.in/sitemap.xml', headers=UA), timeout=30).read().decode()
           since = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
           urls = [u for u, d in re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', sm) if d >= since]
           print(len(urls), 'changed URLs since', since)
           if not urls: raise SystemExit(0)
           body = json.dumps({'host': 'livecard.in', 'key': KEY, 'keyLocation': f'https://livecard.in/{KEY}.txt', 'urlList': urls[:10000]}).encode()
-          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8', **UA})
           try:
               r = urllib.request.urlopen(req, timeout=30); print('IndexNow', r.status)
           except urllib.error.HTTPError as e:
