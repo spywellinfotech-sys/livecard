@@ -1,0 +1,92 @@
+# LiveCard layout check at every common screen size (22 Dec 2026, John: "Sab Platform pe layout check karo", "Har resolution pe").
+# Opens the main pages from a small phone (320px) to a big monitor (1920px), finds pages wider than the screen and pages whose
+# content hugs one side on wide screens, saves screenshots + result.json to branch layout-results. Read only.
+name: Layout check (all sizes)
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: space-separated paths (empty = default list)
+        default: ""
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: layout
+  cancel-in-progress: true
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Restore browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-v1
+      - name: Check
+        env:
+          PATHS: ${{ github.event.inputs.paths }}
+        run: |
+          mkdir out && cd out && npm init -y >/dev/null && npm install --no-save playwright >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          cat > l.js <<'JS'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          const SITE = 'https://livecard.in';
+          const PATHS = (process.env.PATHS || '').trim() ? process.env.PATHS.trim().split(/\s+/) :
+            ['/', '/store/', '/store/pvc-smart-card/', '/store/nfc-smart-card/', '/v/livecard', '/v/9837900303', '/studio/', '/studio/store/view/?s=9837900303',
+             '/lead/', '/free/', '/admin/', '/studio/printer/?p=0000000000000000000000000000000000000000', '/privacy/'];
+          const MOB = 'Mozilla/5.0 (Linux; Android 13; Phone) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36';
+          const SIZES = [[320, 640, 1], [360, 780, 1], [390, 844, 1], [414, 896, 1], [768, 1024, 1], [1024, 768, 0], [1280, 800, 0], [1366, 768, 0], [1920, 1080, 0]];
+          fs.mkdirSync('shots', { recursive: true });
+          (async () => {
+            const b = await chromium.launch(); const rows = [];
+            for (const [w, h, m] of SIZES) {
+              const ctx = await b.newContext(m ? { viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: MOB } : { viewport: { width: w, height: h } });
+              for (const p of PATHS) {
+                const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 100)));
+                let r = { p, w, issues: [] };
+                try {
+                  await pg.goto(SITE + p + (p.includes('?') ? '&' : '?') + 'lc_chk=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 45000 });
+                  await pg.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {}); await pg.waitForTimeout(1500);
+                  const m2 = await pg.evaluate(() => {
+                    const W = innerWidth, out = { over: document.documentElement.scrollWidth - W, wide: [], L: 1e9, R: -1e9 };
+                    const vis = (e) => { const s = getComputedStyle(e); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 };
+                    for (const e of document.querySelectorAll('body *')) {
+                      const rc = e.getBoundingClientRect(); if (!rc.width || !rc.height || !vis(e)) continue;
+                      const pos = getComputedStyle(e).position; if (pos === 'fixed' || pos === 'sticky') continue;
+                      if (rc.right > W + 2 && out.wide.length < 5) out.wide.push(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + '.' + String(e.className || '').split(' ')[0] + ' ' + Math.round(rc.right));
+                      const leaf = !e.children.length || /^(IMG|BUTTON|INPUT|SVG|CANVAS|IFRAME|VIDEO|TEXTAREA|SELECT|A)$/.test(e.tagName);
+                      if (leaf && rc.top < innerHeight * 2.5 && rc.width < W * 0.98) { out.L = Math.min(out.L, rc.left); out.R = Math.max(out.R, rc.right) }
+                    }
+                    return out;
+                  });
+                  if (m2.over > 2) r.issues.push('स्क्रीन से ' + m2.over + 'px चौड़ा: ' + m2.wide.join(', '));
+                  if (w >= 1024 && m2.R > 0) { const lg = m2.L, rg = w - m2.R; if (Math.abs(lg - rg) > w * 0.12) r.issues.push('एक तरफ़ खिसका: बाएँ ' + Math.round(lg) + 'px, दाएँ ' + Math.round(rg) + 'px') }
+                  if (errs.length) r.issues.push('JS: ' + errs[0]);
+                } catch (e) { r.issues.push('नहीं खुला: ' + String(e.message || e).slice(0, 80)) }
+                const f = 'shots/' + w + (p.replace(/[^a-z0-9]+/gi, '_').replace(/_+$/, '') || '_home') + '.png';
+                if (r.issues.length || w === 390 || w === 1366) { await pg.screenshot({ path: f }).catch(() => {}); r.shot = f }
+                rows.push(r); await pg.close();
+              }
+              await ctx.close();
+            }
+            await b.close();
+            const bad = rows.filter((x) => x.issues.length);
+            const res = { ok: !bad.length, at: new Date().toISOString(), checked: rows.length, bad };
+            fs.writeFileSync('result.json', JSON.stringify(res, null, 1)); console.log(JSON.stringify(res, null, 1));
+          })();
+          JS
+          node l.js
+      - name: Publish
+        if: always()
+        run: |
+          cd out && mkdir -p pub && cp -r result.json shots pub/ 2>/dev/null || true
+          cd pub && git init -q && git config user.name "livecard-layout" && git config user.email "actions@users.noreply.github.com"
+          git checkout -q -b layout-results && git add -A && git commit -q -m "layout $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" layout-results
