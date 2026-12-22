@@ -39,7 +39,7 @@ jobs:
         run: |
           mkdir out && cd out && npm init -y >/dev/null && npm install --no-save playwright >/dev/null
           npx playwright install --with-deps chromium >/dev/null
-          node ../repo/layout/check.js
+          cp ../repo/layout/check.js . && node check.js
       - name: Publish
         if: always()
         run: |
