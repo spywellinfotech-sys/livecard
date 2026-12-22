@@ -119,6 +119,7 @@ jobs:
           V=$(curl -fsSL -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/spywellinfotech-sys/livecard-app/releases/tags/vicard-latest | python3 -c 'import json,sys,re;m=re.search(r"1\.0\.(\d+)",json.load(sys.stdin).get("name",""));print(m.group(1) if m else "")') || V=""
           if curl -fsSL -o dist/app/LiveCard.apk https://github.com/spywellinfotech-sys/livecard-app/releases/download/vicard-latest/LiveCard-latest.apk; then
             [ -n "$V" ] && echo "{\"v\":$V}" > dist/app/v.json
+            [ -n "$V" ] && cp dist/app/LiveCard.apk "dist/app/LiveCard-v1.0.$V.apk"
             ls -la dist/app; cat dist/app/v.json || true
           else rm -f dist/app/LiveCard.apk; fi
       - name: LiveCard Admin APK on livecard.in (separate admin app, branch admin-release of livecard-app)
