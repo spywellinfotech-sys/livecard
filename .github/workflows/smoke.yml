@@ -1,0 +1,95 @@
+# LiveCard browser smoke test (22 Dec 2026, John: "User ban ke Check karo bar bar, alag alag browser se app se jaise bhi ho sake").
+# Every 6 hours opens livecard.in like a customer on a phone (Chrome), on a computer, and inside the Android app (WebView),
+# checks the main pages load without errors and the store shows prices. Read only: it orders nothing, pays nothing, mails nobody.
+# The result goes to branch smoke-results (result.json); the database reads it and shows a red alert in the admin if a step fails.
+name: Smoke test (browser)
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: smoke
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Restore browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-v1
+      - name: Run
+        run: |
+          mkdir out && cd out && npm init -y >/dev/null && npm install --no-save playwright >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          cat > s.js <<'JS'
+          const { chromium } = require('playwright');
+          const SITE = 'https://livecard.in';
+          const DEV = {
+            'फ़ोन Chrome': { viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2,
+              userAgent: 'Mozilla/5.0 (Linux; Android 13; Phone) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36' },
+            'ऐप (WebView)': { viewport: { width: 393, height: 800 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2,
+              userAgent: 'Mozilla/5.0 (Linux; Android 13; Phone; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0 Mobile Safari/537.36 LiveCardApp' },
+            'कंप्यूटर': { viewport: { width: 1366, height: 800 },
+              userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36' },
+          };
+          // [label, path, check(text) -> '' when fine]
+          const PAGES = [
+            ['होम पेज', '/', (t) => /livecard/i.test(t) ? '' : 'LiveCard नहीं दिखा'],
+            ['स्टोर', '/store/', (t) => (/699/.test(t) && /1199|1,199/.test(t)) ? '' : 'PVC ₹699 / NFC ₹1199 नहीं दिखे'],
+            ['PVC कार्ड पेज', '/store/pvc-smart-card/', (t) => /699/.test(t) ? '' : '₹699 नहीं दिखा'],
+            ['NFC कार्ड पेज', '/store/nfc-smart-card/', (t) => /1199|1,199/.test(t) ? '' : '₹1199 नहीं दिखा'],
+            ['LiveCard का कार्ड', '/v/livecard', (t) => /livecard/i.test(t) ? '' : 'कार्ड नहीं खुला'],
+            ['लीड फ़ॉर्म', '/lead/', (t) => t.length > 40 ? '' : 'खाली पेज'],
+            ['प्रिंटर डैशबोर्ड (गलत लिंक)', '/studio/printer/?p=0000000000000000000000000000000000000000', (t) => t.length > 20 ? '' : 'खाली पेज'],
+            ['एडमिन (बिना लॉगिन)', '/studio/setup/', (t) => t.length > 10 ? '' : 'खाली पेज'],
+          ];
+          (async () => {
+            const b = await chromium.launch(); const steps = [];
+            for (const [dev, opt] of Object.entries(DEV)) {
+              const ctx = await b.newContext(opt);
+              for (const [label, path, check] of PAGES) {
+                if (dev !== 'फ़ोन Chrome' && /प्रिंटर|एडमिन|लीड/.test(label)) continue; // other devices: main customer pages only
+                const pg = await ctx.newPage(), errs = [];
+                pg.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 120)));
+                let n = '', ok = true, st = 0;
+                try {
+                  const r = await pg.goto(SITE + path + (path.includes('?') ? '&' : '?') + 'smoke=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 45000 });
+                  st = r ? r.status() : 0;
+                  await pg.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+                  await pg.waitForTimeout(2000);
+                  const t = (await pg.evaluate(() => document.body ? document.body.innerText : '')) || '';
+                  const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 8);
+                  n = st >= 400 ? 'HTTP ' + st : check(t);
+                  if (!n && errs.length) n = 'JS गलती: ' + errs[0];
+                  if (!n && wide && opt.isMobile) n = 'पेज स्क्रीन से चौड़ा';
+                  ok = !n;
+                } catch (e) { ok = false; n = 'नहीं खुला: ' + String(e.message || e).slice(0, 80); }
+                steps.push({ s: label + ' · ' + dev, ok, n });
+                await pg.close();
+              }
+              await ctx.close();
+            }
+            await b.close();
+            const res = { ok: steps.every((x) => x.ok), at: new Date().toISOString(), run: process.env.GITHUB_RUN_ID || '', steps };
+            require('fs').writeFileSync('result.json', JSON.stringify(res, null, 1));
+            console.log(JSON.stringify(res, null, 1));
+          })();
+          JS
+          node s.js
+      - name: Publish result
+        if: always()
+        run: |
+          cd out
+          [ -f result.json ] || echo '{"ok":false,"at":"'$(date -u +%FT%TZ)'","steps":[{"s":"जाँच खुद नहीं चल पाई","ok":false,"n":""}]}' > result.json
+          git init -q pub && cp result.json pub/ && cd pub
+          git config user.name "livecard-smoke" && git config user.email "actions@users.noreply.github.com"
+          git checkout -q -b smoke-results && git add result.json && git commit -q -m "smoke $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" smoke-results
