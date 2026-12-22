@@ -65,7 +65,8 @@ async function measure(pg, w) {
   const b = await chromium.launch(); const rows = [];
   fs.mkdirSync('shots', { recursive: true });
   const passes = [['public', PUBLIC], ['app', APP]];
-  for (const [w, h, k] of SIZES) {
+  // every screen size runs at the same time (one browser tab per size), so the whole check takes a few minutes
+  await Promise.all(SIZES.map(async ([w, h, k]) => {
     for (const [pass, list] of passes) {
       const paths = ONLY ? ONLY.split(/\s+/).filter((p) => pass === 'public' || list.includes(p.split('?')[0])) : list;
       if (!paths.length) continue;
@@ -77,8 +78,8 @@ async function measure(pg, w) {
         const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 100)));
         const r = { pass, p, w, kind: k, issues: [] };
         try {
-          await pg.goto(SITE + p + (p.includes('?') ? '&' : '?') + 'lc_chk=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 45000 });
-          await pg.waitForLoadState('networkidle', { timeout: pass === 'app' ? 6000 : 12000 }).catch(() => { }); await pg.waitForTimeout(1500);
+          await pg.goto(SITE + p + (p.includes('?') ? '&' : '?') + 'lc_chk=' + Date.now(), { waitUntil: 'load', timeout: 45000 });
+          await pg.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => { }); await pg.waitForTimeout(1500);
           const m = await measure(pg, w);
           if (m.over > 2) r.issues.push('स्क्रीन से ' + m.over + 'px चौड़ा: ' + m.wide.join(', '));
           if (w >= 1024 && m.R > 0) { const lg = m.L, rg = w - m.R; if (Math.abs(lg - rg) > w * 0.12) r.issues.push('एक तरफ़ खिसका: बाएँ ' + Math.round(lg) + 'px, दाएँ ' + Math.round(rg) + 'px') }
@@ -91,7 +92,7 @@ async function measure(pg, w) {
       }
       await ctx.close();
     }
-  }
+  }));
   await b.close();
   const bad = rows.filter((x) => x.issues.length);
   const res = { ok: !bad.length, at: new Date().toISOString(), checked: rows.length, bad, all: rows.map((x) => [x.pass, x.p, x.w, x.issues.length, (x.text || '').slice(0, 50)]) };
