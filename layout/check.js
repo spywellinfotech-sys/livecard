@@ -29,16 +29,19 @@ const TOKEN = b64({ alg: 'HS256', typ: 'JWT' }) + '.' + b64({ sub: UID, role: 'a
 const SESSION = { access_token: TOKEN, refresh_token: 'layout-check', token_type: 'bearer', expires_in: 2592000, expires_at: EXP, user: USER };
 
 async function mock(ctx) {
-  await ctx.addInitScript((s) => { try { localStorage.setItem('spywell-studio-auth', s); localStorage.setItem('lc_lang', 'hi'); } catch (e) { } }, JSON.stringify(SESSION));
+  await ctx.addInitScript((s) => { try { localStorage.setItem('spywell-studio-auth', s); localStorage.setItem('lc_lang', 'hi'); localStorage.setItem('lc_mob_ok_' + JSON.parse(s).user.id, String(Date.now())); } catch (e) { } }, JSON.stringify(SESSION));
   await ctx.route(/supabase\.co\/(rest|auth|functions)\/v1\//, (r) => {
     const u = r.request().url();
+    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,PATCH,DELETE,OPTIONS', 'access-control-expose-headers': '*' };
+    if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
     let body = '[]';
     if (/\/auth\/v1\/user/.test(u)) body = JSON.stringify(USER);
     else if (/\/auth\/v1\/token/.test(u)) body = JSON.stringify(SESSION);
     else if (/\/rpc\/[a-z_]*(is_admin|admin_ok|is_printer_admin)\b/.test(u)) body = 'true';
+    else if (/\/rpc\/lc_my_phone\b/.test(u)) body = '"9876543210"';
     else if (/\/functions\/v1\//.test(u)) body = '{}';
     else if (/vnd\.pgrst\.object/.test(r.request().headers()['accept'] || '')) body = '{}';
-    r.fulfill({ status: 200, contentType: 'application/json', body });
+    r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body });
   });
 }
 
