@@ -32,7 +32,7 @@ async function mock(ctx) {
   await ctx.addInitScript((s) => { try { localStorage.setItem('spywell-studio-auth', s); localStorage.setItem('lc_lang', 'hi'); localStorage.setItem('lc_mob_ok_' + JSON.parse(s).user.id, String(Date.now())); } catch (e) { } }, JSON.stringify(SESSION));
   await ctx.route(/supabase\.co\/(rest|auth|functions)\/v1\//, (r) => {
     const u = r.request().url();
-    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,PATCH,DELETE,OPTIONS', 'access-control-expose-headers': '*' };
+    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': r.request().headers()['access-control-request-headers'] || 'authorization,apikey,content-type,x-client-info,prefer,accept-profile,content-profile,range,x-supabase-api-version', 'access-control-allow-methods': 'GET,POST,PATCH,DELETE,OPTIONS', 'access-control-expose-headers': '*' };
     if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
     let body = '[]';
     if (/\/auth\/v1\/user/.test(u)) body = JSON.stringify(USER);
