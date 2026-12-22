@@ -61,6 +61,14 @@ async function measure(pg, w) {
       const leaf = !e.children.length || /^(IMG|BUTTON|INPUT|SVG|CANVAS|IFRAME|VIDEO|TEXTAREA|SELECT|A)$/.test(e.tagName);
       if (leaf && rc.top < innerHeight * 2.5 && rc.width < W * 0.98) { out.L = Math.min(out.L, rc.left - bl); out.R = Math.max(out.R, rc.right + br); out.n = (out.n || 0) + 1 }
     }
+    // floating buttons/tabs (fixed, not full-width bars) must not cover a button, field or link of the page
+    out.cover = [];
+    const fl = [...document.querySelectorAll('body *')].filter((e) => { const s = getComputedStyle(e); if (s.position !== 'fixed' || !vis(e)) return false; const r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8 && r.width < W * 0.9 && r.height < innerHeight * 0.6 && !(e.parentElement && getComputedStyle(e.parentElement).position === 'fixed') });
+    if (fl.length) for (const c of document.querySelectorAll('button,input,select,textarea,a,[role=button]')) {
+      if (inFixed(c) || !vis(c)) continue; const a = c.getBoundingClientRect(); if (a.width < 8 || a.height < 8 || a.bottom <= 0 || a.top >= innerHeight) continue;
+      for (const f of fl) { if (f.contains(c)) continue; const b = f.getBoundingClientRect(); const ix = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)), iy = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        if (ix * iy > a.width * a.height * 0.35 && out.cover.length < 3) out.cover.push((f.id || f.className || f.tagName).toString().split(' ')[0] + ' ढके ' + (c.innerText || c.value || c.placeholder || c.tagName).toString().trim().slice(0, 24)) }
+    }
     out.text = document.body.innerText.slice(0, 120);
     return out;
   }, w);
@@ -69,16 +77,22 @@ async function measure(pg, w) {
 (async () => {
   const b = await chromium.launch(); const rows = [];
   fs.mkdirSync('shots', { recursive: true });
-  const passes = [['public', PUBLIC], ['app', APP]];
+  const ADMAPP = ['/studio/', '/studio/admin/', '/studio/printers/', '/studio/setup/'];
+  const passes = [['public', PUBLIC], ['app', APP], ['adminapp', ADMAPP]];
   // every screen size runs at the same time (one browser tab per size), so the whole check takes a few minutes
   await Promise.all(SIZES.map(async ([w, h, k]) => {
     for (const [pass, list] of passes) {
       const paths = ONLY ? ONLY.split(/\s+/).filter((p) => pass === 'public' || list.includes(p.split('?')[0])) : list;
       if (!paths.length) continue;
+      if (!paths.length) continue;
       const opt = k === 'd' ? { viewport: { width: w, height: h } } : { viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: k === 'w' ? WV : MOB };
       const ctx = await b.newContext(opt);
       await ctx.route(/google-analytics\.com|googletagmanager\.com/, (r) => r.abort());
-      if (pass === 'app') await mock(ctx);
+      if (pass === 'adminapp' && k !== 'w') { await ctx.close(); continue; } // the Admin app is a phone app: check it at the app size only
+      if (pass !== 'public') await mock(ctx);
+      // user app (WebView) with an admin login: must show no admin tab/pill (John: "Mera app jo hai Vo alag user app rakhna hai")
+      if (pass === 'app' && k === 'w') await ctx.addInitScript(() => { window.ViNative = { isAdminApp: () => false, isPlay: () => false, versionCode: () => 999999 }; });
+      if (pass === 'adminapp') await ctx.addInitScript(() => { window.ViNative = { isAdminApp: () => true, isPlay: () => false, versionCode: () => 999999 }; try { sessionStorage.setItem('lc_adm_stay', '1'); } catch (e) { } });
       for (const p of paths) {
         const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 100)));
         const r = { pass, p, w, kind: k, issues: [] };
@@ -88,6 +102,8 @@ async function measure(pg, w) {
           const m = await measure(pg, w);
           if (m.over > 2) r.issues.push('स्क्रीन से ' + m.over + 'px चौड़ा: ' + m.wide.join(', '));
           if (w >= 1024 && m.R > 0 && m.n >= 6) { const lg = m.L, rg = w - m.R; if (Math.abs(lg - rg) > w * 0.12) r.issues.push('एक तरफ़ खिसका: बाएँ ' + Math.round(lg) + 'px, दाएँ ' + Math.round(rg) + 'px') }
+          if (pass === 'app' && k === 'w') { const adm = await pg.evaluate(() => ['lc-dock-tab', 'lc-adm-pill'].filter((i) => document.getElementById(i))); if (adm.length) r.issues.push('यूज़र ऐप में एडमिन बटन दिखा: ' + adm.join(', ')) }
+          if (m.cover.length) r.issues.push('तैरता बटन ढक रहा है: ' + m.cover.join(', '));
           if (errs.length && pass === 'public') r.issues.push('JS: ' + errs[0]);
           r.text = m.text;
         } catch (e) { r.issues.push('नहीं खुला: ' + String(e.message || e).slice(0, 80)) }
