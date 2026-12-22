@@ -1,11 +1,11 @@
 # LiveCard browser smoke test (22 Dec 2026, John: "User ban ke Check karo bar bar, alag alag browser se app se jaise bhi ho sake").
-# Every 6 hours opens livecard.in like a customer on a phone (Chrome), on a computer, and inside the Android app (WebView),
+# Every hour opens livecard.in like a customer on a phone (Chrome), on a computer, and inside the Android app (WebView),
 # checks the main pages load without errors and the store shows prices. Read only: it orders nothing, pays nothing, mails nobody.
 # The result goes to branch smoke-results (result.json); the database reads it and shows a red alert in the admin if a step fails.
 name: Smoke test (browser)
 on:
   schedule:
-    - cron: '41 */6 * * *'
+    - cron: '41 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -78,9 +78,21 @@ jobs:
               await ctx.close();
             }
             await b.close();
+            // watchdog from outside the database (John: "Kisi bhi tarah system nahi rukna chahiye"): are the automatic jobs alive?
+            try {
+              const r = await fetch('https://rxhanrtoaplwphmwpgqg.supabase.co/rest/v1/rpc/lc_health_public', { method: 'POST',
+                headers: { 'content-type': 'application/json', apikey: 'sb_publishable_C76zU42qscFbBnfOcn5Zew_1VcRcL4d' }, body: '{}' });
+              const hz = await r.json(), bad = [];
+              if (!hz || !hz.cron_ok) bad.push('अपने-आप चलने वाले काम बंद');
+              if (!(hz.sweep_min < 20)) bad.push('ऑर्डर भेजने वाला सिस्टम ' + hz.sweep_min + ' मिनट से नहीं चला');
+              if (!(hz.rzp_min < 30)) bad.push('पेमेंट मिलान ' + hz.rzp_min + ' मिनट से नहीं चला');
+              if (!(hz.flow_min < 130) || !hz.flow_ok) bad.push('घंटे वाली ऑर्डर जाँच रुकी या फ़ेल');
+              steps.push({ s: 'अपने-आप चलने वाला सिस्टम ज़िंदा है', ok: !bad.length, n: bad.join(', ') });
+            } catch (e) { steps.push({ s: 'अपने-आप चलने वाला सिस्टम ज़िंदा है', ok: false, n: 'जाँच नहीं हो पाई' }); }
             const res = { ok: steps.every((x) => x.ok), at: new Date().toISOString(), run: process.env.GITHUB_RUN_ID || '', steps };
             require('fs').writeFileSync('result.json', JSON.stringify(res, null, 1));
             console.log(JSON.stringify(res, null, 1));
+            if (!res.ok) process.exitCode = 1; // red run on GitHub too
           })();
           JS
           node s.js
