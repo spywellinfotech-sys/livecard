@@ -1,0 +1,100 @@
+// LiveCard layout check at every common screen size (22 Dec 2026, John: "Sab Platform pe layout check karo", "Har resolution pe",
+// "Adaptive system banao"). Read only: it orders nothing, pays nothing, mails nobody.
+// Pass 1 (public): real livecard.in pages as a visitor.
+// Pass 2 (app): the signed-in user/admin pages with a made-up test login; every database call is answered here with empty
+//   data, so nothing reaches the real database. This shows the page frame (menus, buttons, boxes) at each size.
+// Finds: page wider than the screen, content stuck to one side on wide screens, JS errors. Screenshots + result.json.
+const { chromium } = require('playwright');
+const fs = require('fs');
+const SITE = 'https://livecard.in';
+const ONLY = (process.env.PATHS || '').trim();
+const PUBLIC = ['/', '/store/', '/store/pvc-smart-card/', '/store/nfc-smart-card/', '/v/livecard', '/v/9837900303', '/studio/',
+  '/studio/store/view/?s=9837900303', '/lead/', '/free/', '/admin/', '/studio/printer/?p=0000000000000000000000000000000000000000',
+  '/privacy/', '/how-it-works/', '/plans/', '/reseller/'];
+const APP = ['/studio/', '/studio/admin/', '/studio/printers/', '/studio/setup/', '/studio/printer/', '/studio/insights/',
+  '/studio/smartorders/', '/studio/leads/', '/studio/address/', '/studio/reseller/', '/studio/waremind/', '/studio/store/',
+  '/studio/siteins/', '/studio/nfc/', '/studio/editor/', '/studio/apphome/'];
+const MOB = 'Mozilla/5.0 (Linux; Android 13; Phone) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36';
+const WV = 'Mozilla/5.0 (Linux; Android 13; Phone; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0 Mobile Safari/537.36';
+// [width, height, kind]  kind: m = phone browser, w = Android app WebView, d = computer
+const SIZES = [[320, 640, 'm'], [360, 780, 'm'], [390, 844, 'm'], [393, 800, 'w'], [414, 896, 'm'], [768, 1024, 'm'],
+  [1024, 768, 'd'], [1280, 800, 'd'], [1366, 768, 'd'], [1920, 1080, 'd']];
+const SHOT_AT = new Set([360, 393, 768, 1366, 1920]);
+const UID = '00000000-0000-4000-8000-00000000c0de';
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+const EXP = Math.floor(Date.now() / 1000) + 86400 * 30;
+const USER = { id: UID, aud: 'authenticated', role: 'authenticated', email: 'layout-check@livecard.in', phone: '', app_metadata: { provider: 'email' },
+  user_metadata: { full_name: 'Layout Check' }, created_at: '2026-12-01T00:00:00Z' };
+const TOKEN = b64({ alg: 'HS256', typ: 'JWT' }) + '.' + b64({ sub: UID, role: 'authenticated', exp: EXP, aud: 'authenticated', email: USER.email }) + '.c2ln';
+const SESSION = { access_token: TOKEN, refresh_token: 'layout-check', token_type: 'bearer', expires_in: 2592000, expires_at: EXP, user: USER };
+
+async function mock(ctx) {
+  await ctx.addInitScript((s) => { try { localStorage.setItem('spywell-studio-auth', s); localStorage.setItem('lc_lang', 'hi'); } catch (e) { } }, JSON.stringify(SESSION));
+  await ctx.route(/supabase\.co\/(rest|auth|functions)\/v1\//, (r) => {
+    const u = r.request().url();
+    let body = '[]';
+    if (/\/auth\/v1\/user/.test(u)) body = JSON.stringify(USER);
+    else if (/\/auth\/v1\/token/.test(u)) body = JSON.stringify(SESSION);
+    else if (/\/rpc\/[a-z_]*(is_admin|admin_ok|is_printer_admin)\b/.test(u)) body = 'true';
+    else if (/\/functions\/v1\//.test(u)) body = '{}';
+    else if (/vnd\.pgrst\.object/.test(r.request().headers()['accept'] || '')) body = '{}';
+    r.fulfill({ status: 200, contentType: 'application/json', body });
+  });
+}
+
+async function measure(pg, w) {
+  return pg.evaluate((w) => {
+    const W = innerWidth, out = { over: document.documentElement.scrollWidth - W, wide: [], L: 1e9, R: -1e9 };
+    const bs = getComputedStyle(document.body), bl = parseFloat(bs.paddingLeft) || 0, br = parseFloat(bs.paddingRight) || 0;
+    const vis = (e) => { const s = getComputedStyle(e); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 };
+    const inFixed = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === 'fixed' || ps === 'sticky') return true } return false };
+    for (const e of document.querySelectorAll('body *')) {
+      const rc = e.getBoundingClientRect(); if (!rc.width || !rc.height || !vis(e)) continue;
+      if (inFixed(e)) continue;
+      if (rc.right <= 0 || rc.bottom <= 0 || rc.left >= W) continue; // hidden off-screen on purpose (spam trap, slide-out menu)
+      if (rc.right > W + 2 && out.wide.length < 5) out.wide.push(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + '.' + String(e.className || '').split(' ')[0] + ' ' + Math.round(rc.right));
+      const leaf = !e.children.length || /^(IMG|BUTTON|INPUT|SVG|CANVAS|IFRAME|VIDEO|TEXTAREA|SELECT|A)$/.test(e.tagName);
+      if (leaf && rc.top < innerHeight * 2.5 && rc.width < W * 0.98) { out.L = Math.min(out.L, rc.left - bl); out.R = Math.max(out.R, rc.right + br) }
+    }
+    out.text = document.body.innerText.slice(0, 120);
+    return out;
+  }, w);
+}
+
+(async () => {
+  const b = await chromium.launch(); const rows = [];
+  fs.mkdirSync('shots', { recursive: true });
+  const passes = [['public', PUBLIC], ['app', APP]];
+  for (const [w, h, k] of SIZES) {
+    for (const [pass, list] of passes) {
+      const paths = ONLY ? ONLY.split(/\s+/).filter((p) => pass === 'public' || list.includes(p.split('?')[0])) : list;
+      if (!paths.length) continue;
+      const opt = k === 'd' ? { viewport: { width: w, height: h } } : { viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: k === 'w' ? WV : MOB };
+      const ctx = await b.newContext(opt);
+      await ctx.route(/google-analytics\.com|googletagmanager\.com/, (r) => r.abort());
+      if (pass === 'app') await mock(ctx);
+      for (const p of paths) {
+        const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 100)));
+        const r = { pass, p, w, kind: k, issues: [] };
+        try {
+          await pg.goto(SITE + p + (p.includes('?') ? '&' : '?') + 'lc_chk=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 45000 });
+          await pg.waitForLoadState('networkidle', { timeout: pass === 'app' ? 6000 : 12000 }).catch(() => { }); await pg.waitForTimeout(1500);
+          const m = await measure(pg, w);
+          if (m.over > 2) r.issues.push('स्क्रीन से ' + m.over + 'px चौड़ा: ' + m.wide.join(', '));
+          if (w >= 1024 && m.R > 0) { const lg = m.L, rg = w - m.R; if (Math.abs(lg - rg) > w * 0.12) r.issues.push('एक तरफ़ खिसका: बाएँ ' + Math.round(lg) + 'px, दाएँ ' + Math.round(rg) + 'px') }
+          if (errs.length && pass === 'public') r.issues.push('JS: ' + errs[0]);
+          r.text = m.text;
+        } catch (e) { r.issues.push('नहीं खुला: ' + String(e.message || e).slice(0, 80)) }
+        const f = 'shots/' + pass + '-' + w + (k === 'w' ? 'app' : '') + (p.replace(/[^a-z0-9]+/gi, '_').replace(/_+$/, '') || '_home') + '.png';
+        if (r.issues.length || SHOT_AT.has(w)) { await pg.screenshot({ path: f }).catch(() => { }); r.shot = f }
+        rows.push(r); await pg.close();
+      }
+      await ctx.close();
+    }
+  }
+  await b.close();
+  const bad = rows.filter((x) => x.issues.length);
+  const res = { ok: !bad.length, at: new Date().toISOString(), checked: rows.length, bad, all: rows.map((x) => [x.pass, x.p, x.w, x.issues.length, (x.text || '').slice(0, 50)]) };
+  fs.writeFileSync('result.json', JSON.stringify(res, null, 1)); console.log(JSON.stringify({ ok: res.ok, checked: res.checked, bad: bad.length }));
+  for (const x of bad) console.log(x.pass, x.w, x.p, x.issues.join(' | '));
+})();

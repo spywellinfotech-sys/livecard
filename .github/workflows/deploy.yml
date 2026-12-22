@@ -106,6 +106,9 @@ jobs:
           open(p, 'w').write(json.dumps(a, separators=(',', ':')))
           print(open(p).read())
           PY
+      - name: Shared adaptive layout on every page (lc-layout.css, John "Adaptive system banao")
+        continue-on-error: true
+        run: node scripts/lc-layout-inject.cjs dist
       - name: Cache-busting and fresh-page check
         env:
           BUILD_ID: ${{ github.run_number }}-${{ github.sha }}
