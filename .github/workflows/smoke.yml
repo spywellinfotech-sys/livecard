@@ -103,7 +103,7 @@ jobs:
                 else if (!saved || saved.p_tok !== st.w.tok || !saved.p_d || !saved.p_d.fields || saved.p_d.fields.mobile !== ans[1]) n = 'जानकारी सर्वर पर सेव करने नहीं गई';
                 else if (!st.vis || !/तैयार|ready/i.test(st.h)) n = 'लॉगिन पेज पर "कार्ड तैयार है" नहीं दिखा';
                 if (!n && errs.length) n = 'JS गलती: ' + errs[0];
-              } catch (e) { n = 'नहीं चला: ' + String(e.message || e).slice(0, 80); }
+              } catch (e) { let wz = ''; try { wz = await pg.evaluate(() => { const w = document.querySelector('.wz'); return (w ? 'wz: ' + w.innerText : 'no wz; ' + (document.body.innerText || '')).replace(/\s+/g, ' ').slice(0, 140); }); } catch (x) { } n = 'नहीं चला: ' + String(e.message || e).split('\n')[0].slice(0, 70) + ' | ' + wz; }
               steps.push({ s: 'नया विज़िटर कार्ड बनाता है (लॉगिन से पहले) · ' + dev, ok: !n, n });
               await ctx.close();
             }
@@ -128,7 +128,7 @@ jobs:
                 var inp = null; for (var i = 0; i < 80 && !inp; i++) { await new Promise(function (r) { setTimeout(r, 100) }); inp = document.querySelector('[data-k="business"]') }
                 if (!inp) return 'एडिटर नहीं खुला';
                 inp.value = 'Smoke Traders 2'; inp.dispatchEvent(new Event('input', { bubbles: true }));
-                var sv = Array.prototype.filter.call(document.querySelectorAll('button'), function (b) { return /सेव करें/.test(b.textContent) }).pop();
+                var sv = Array.prototype.filter.call(document.querySelectorAll('button'), function (b) { return /सेव करें|save/i.test(b.textContent) }).pop();
                 if (!sv) return 'सेव बटन नहीं मिला';
                 sv.click();
                 for (var j = 0; j < 80 && !upd.length; j++) await new Promise(function (r) { setTimeout(r, 100) });
