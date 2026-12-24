@@ -77,6 +77,35 @@ jobs:
               }
               await ctx.close();
             }
+            // 24 Dec 2026 (John: "Naye visitor ka card banane ka flow check karo"): a new visitor fills the card questions on the phone,
+            // the answers are kept for after login (server copy is checked by the database's own hourly test), and the login screen
+            // says the card is ready. The server save is answered here, so no test card is ever stored.
+            for (const dev of ['फ़ोन Chrome', 'कंप्यूटर']) {
+              const ctx = await b.newContext(DEV[dev]), pg = await ctx.newPage(), errs = []; let n = '', saved = null;
+              pg.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 120)));
+              await pg.route('**/rest/v1/rpc/lc_wz_save', async (rt) => { try { saved = JSON.parse(rt.request().postData() || '{}'); } catch (e) { saved = {}; } await rt.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+              try {
+                await pg.goto(SITE + '/studio/?smoke=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 45000 });
+                await pg.waitForFunction(() => window.SWWizard && document.getElementById('v-login') && !document.getElementById('v-login').hidden, null, { timeout: 30000 });
+                await pg.evaluate(() => { localStorage.setItem('lc_notrack', '1'); SWWizard.open({ mode: 'new' }); });
+                await pg.locator('.wz .wz-ch').first().click();
+                const ans = ['Smoke Test', '6000000001', 'Smoke Traders', 'मालिक', 'टेस्ट', 'Saharanpur', 'Test Road, Saharanpur'];
+                for (let k = 0; k < ans.length; k++) {
+                  await pg.locator('.wz input, .wz textarea').first().fill(ans[k]);
+                  await pg.locator('.wz .wz-nx').click();
+                  await pg.waitForTimeout(250);
+                }
+                await pg.waitForTimeout(2500);
+                const st = await pg.evaluate(() => { let w = null; try { w = JSON.parse(localStorage.getItem('sw_wz') || 'null'); } catch (e) { } const h = document.querySelector('#v-login h1'); return { w, h: h ? h.textContent : '', vis: !document.getElementById('v-login').hidden }; });
+                if (!st.w || !st.w.fields || st.w.fields.address !== ans[6] || st.w.fields.business !== ans[2]) n = 'कार्ड की जानकारी फ़ोन में नहीं रुकी';
+                else if (!/^[a-z0-9]{16,40}$/.test(st.w.tok || '')) n = 'लॉगिन के बाद कार्ड जोड़ने वाला टोकन नहीं बना';
+                else if (!saved || saved.p_tok !== st.w.tok || !saved.p_d || !saved.p_d.fields || saved.p_d.fields.mobile !== ans[1]) n = 'जानकारी सर्वर पर सेव करने नहीं गई';
+                else if (!st.vis || !/तैयार|ready/i.test(st.h)) n = 'लॉगिन पेज पर "कार्ड तैयार है" नहीं दिखा';
+                if (!n && errs.length) n = 'JS गलती: ' + errs[0];
+              } catch (e) { n = 'नहीं चला: ' + String(e.message || e).slice(0, 80); }
+              steps.push({ s: 'नया विज़िटर कार्ड बनाता है (लॉगिन से पहले) · ' + dev, ok: !n, n });
+              await ctx.close();
+            }
             await b.close();
             // watchdog from outside the database (John: "Kisi bhi tarah system nahi rukna chahiye"): are the automatic jobs alive?
             try {
@@ -87,6 +116,7 @@ jobs:
               if (!(hz.sweep_min < 20)) bad.push('ऑर्डर भेजने वाला सिस्टम ' + hz.sweep_min + ' मिनट से नहीं चला');
               if (!(hz.rzp_min < 30)) bad.push('पेमेंट मिलान ' + hz.rzp_min + ' मिनट से नहीं चला');
               if (!(hz.flow_min < 130) || !hz.flow_ok) bad.push('घंटे वाली ऑर्डर जाँच रुकी या फ़ेल');
+              if (hz.newuser_ok === false) bad.push('नए यूज़र की कार्ड-लॉगिन जाँच फ़ेल');
               steps.push({ s: 'अपने-आप चलने वाला सिस्टम ज़िंदा है', ok: !bad.length, n: bad.join(', ') });
             } catch (e) { steps.push({ s: 'अपने-आप चलने वाला सिस्टम ज़िंदा है', ok: false, n: 'जाँच नहीं हो पाई' }); }
             const res = { ok: steps.every((x) => x.ok), at: new Date().toISOString(), run: process.env.GITHUB_RUN_ID || '', steps };
