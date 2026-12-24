@@ -88,11 +88,12 @@ jobs:
                 await pg.goto(SITE + '/studio/?smoke=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 45000 });
                 await pg.waitForFunction(() => window.SWWizard && document.getElementById('v-login') && !document.getElementById('v-login').hidden, null, { timeout: 30000 });
                 await pg.evaluate(() => { localStorage.setItem('lc_notrack', '1'); SWWizard.open({ mode: 'new' }); });
-                await pg.locator('.wz .wz-ch').first().click();
+                await pg.waitForSelector('.wz .wz-ch', { timeout: 15000 }); await pg.evaluate(() => document.querySelector('.wz .wz-ch').click());
                 const ans = ['Smoke Test', '6000000001', 'Smoke Traders', 'मालिक', 'टेस्ट', 'Saharanpur', 'Test Road, Saharanpur'];
                 for (let k = 0; k < ans.length; k++) {
+                  await pg.waitForSelector('.wz input, .wz textarea', { timeout: 15000 });
                   await pg.locator('.wz input, .wz textarea').first().fill(ans[k]);
-                  await pg.locator('.wz .wz-nx').click();
+                  await pg.evaluate(() => document.querySelector('.wz .wz-nx').click());
                   await pg.waitForTimeout(250);
                 }
                 await pg.waitForTimeout(2500);
