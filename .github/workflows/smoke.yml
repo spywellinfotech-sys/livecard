@@ -107,6 +107,53 @@ jobs:
               steps.push({ s: 'नया विज़िटर कार्ड बनाता है (लॉगिन से पहले) · ' + dev, ok: !n, n });
               await ctx.close();
             }
+            // 24 Dec 2026: card editor check (the editor froze on open for everyone one afternoon and no check caught it).
+          // Opens the real card editor of the live site with a test card held in the page (no login, no real card touched),
+          // changes a field, presses Save and checks the changed value is what would be saved. User, super admin and reseller views.
+          const QE_PROBE = String.raw`
+            window.__lcQeProbe = async function (view) {
+              try {
+                if (!window.LCQuickEdit || !LCQuickEdit.open) return 'एडिटर फ़ाइल लोड नहीं हुई';
+                window.__lcAdm = view === 'admin';
+                var D = { id: '00000000-0000-4000-8000-00000000c0de', user_id: '00000000-0000-4000-8000-0000000005e0', product_type: 'visiting', title: 'Smoke Test', status: 'published', slug: 'smoketest', template_id: null,
+                  content_json: { fields: { name: 'Smoke Test', mobile: '6000000001', whatsapp: '6000000001', business: 'Smoke Traders', designation: 'मालिक', dealsin: 'टेस्ट', city: 'Saharanpur', address: 'Test Road', email: 'smoke@livecard.in' }, images: {}, style: {} } };
+                var upd = [];
+                function q(t) { var o = { _u: null, select: function () { return o }, eq: function () { return o }, order: function () { return o }, limit: function () { return o }, insert: function () { return o },
+                  update: function (u) { o._u = u; if (t === 'studio_designs') upd.push(u); return o },
+                  single: async function () { return { data: t === 'studio_designs' ? (o._u ? { id: D.id } : JSON.parse(JSON.stringify(D))) : null, error: null } },
+                  maybeSingle: async function () { return { data: null, error: null } }, then: function (r) { r({ data: [], error: null }) } }; return o }
+                var sb = { from: q, rpc: async function () { return { data: null, error: null } }, auth: { getUser: async function () { return { data: { user: { id: D.user_id } } } }, getSession: async function () { return { data: { session: null } } } },
+                  storage: { from: function () { return { upload: async function () { return { error: { message: 'smoke' } } } } } } };
+                LCQuickEdit.open(sb, D.id, { done: function () { } });
+                var inp = null; for (var i = 0; i < 80 && !inp; i++) { await new Promise(function (r) { setTimeout(r, 100) }); inp = document.querySelector('[data-k="business"]') }
+                if (!inp) return 'एडिटर नहीं खुला';
+                inp.value = 'Smoke Traders 2'; inp.dispatchEvent(new Event('input', { bubbles: true }));
+                var sv = Array.prototype.filter.call(document.querySelectorAll('button'), function (b) { return /सेव करें/.test(b.textContent) }).pop();
+                if (!sv) return 'सेव बटन नहीं मिला';
+                sv.click();
+                for (var j = 0; j < 80 && !upd.length; j++) await new Promise(function (r) { setTimeout(r, 100) });
+                if (!upd.length) return 'सेव दबाने पर सेव नहीं हुआ';
+                var f = ((upd[0].content_json || {}).fields) || {};
+                if (f.business !== 'Smoke Traders 2') return 'बदली जानकारी सेव नहीं हुई';
+                return '';
+              } catch (e) { return 'गलती: ' + String(e && e.message || e).slice(0, 100) }
+            };
+          `;
+            for (const [label, path, view] of [['यूज़र', '/studio/', 'user'], ['एडमिन', '/studio/admin/', 'admin'], ['रीसेलर', '/studio/reseller/?demo=1', 'user']]) {
+              const ctx = await b.newContext(DEV['फ़ोन Chrome']), pg = await ctx.newPage(), errs = []; let n = '';
+              pg.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 120)));
+              try {
+                await pg.goto(SITE + path + (path.includes('?') ? '&' : '?') + 'smoke=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 45000 });
+                await pg.waitForFunction(() => !!(window.LCQuickEdit && window.StudioRender), null, { timeout: 30000 }).catch(() => {});
+                await pg.evaluate(() => { try { localStorage.setItem('lc_notrack', '1'); } catch (e) { } });
+                await pg.addScriptTag({ content: QE_PROBE });
+                n = await pg.evaluate((v) => window.__lcQeProbe(v), view);
+                if (!n && errs.some((x) => /call stack|is not defined|undefined/i.test(x))) n = 'JS गलती: ' + errs[0];
+              } catch (e) { n = 'नहीं चला: ' + String(e.message || e).slice(0, 80); }
+              if (n && errs.length && !/^JS/.test(n)) n += ' (' + errs[0] + ')';
+              steps.push({ s: 'कार्ड एडिटर खुलता और सेव होता है · ' + label, ok: !n, n });
+              await ctx.close();
+            }
             await b.close();
             // watchdog from outside the database (John: "Kisi bhi tarah system nahi rukna chahiye"): are the automatic jobs alive?
             try {
