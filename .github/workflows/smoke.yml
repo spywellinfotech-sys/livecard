@@ -128,6 +128,9 @@ jobs:
                 var inp = null; for (var i = 0; i < 80 && !inp; i++) { await new Promise(function (r) { setTimeout(r, 100) }); inp = document.querySelector('[data-k="business"]') }
                 if (!inp) return 'एडिटर नहीं खुला';
                 inp.value = 'Smoke Traders 2'; inp.dispatchEvent(new Event('input', { bubbles: true }));
+                // 25 Dec 2026 (John: "theme Color Change karne ke option nahi chal rahe"): picking a colour must also set the card theme.
+                var cb = Array.prototype.filter.call(document.querySelectorAll('button'), function (b) { return b.textContent.trim() === 'नीला' })[0];
+                if (!cb) return 'रंग वाला बटन (नीला) नहीं मिला'; cb.click();
                 var sv = Array.prototype.filter.call(document.querySelectorAll('button'), function (b) { return /सेव करें|save/i.test(b.textContent) }).pop();
                 if (!sv) return 'सेव बटन नहीं मिला';
                 sv.click();
@@ -135,6 +138,8 @@ jobs:
                 if (!upd.length) return 'सेव दबाने पर सेव नहीं हुआ';
                 var f = ((upd[0].content_json || {}).fields) || {};
                 if (f.business !== 'Smoke Traders 2') return 'बदली जानकारी सेव नहीं हुई';
+                var sty = ((upd[0].content_json || {}).style) || {};
+                if (sty.flip !== 'blue' || sty.ac !== '#1a56db') return 'रंग चुनने पर कार्ड का रंग सेव नहीं हुआ';
                 return '';
               } catch (e) { return 'गलती: ' + String(e && e.message || e).slice(0, 100) }
             };
