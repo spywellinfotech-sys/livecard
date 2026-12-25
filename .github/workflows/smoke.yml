@@ -129,7 +129,7 @@ jobs:
                 if (!inp) return 'एडिटर नहीं खुला';
                 inp.value = 'Smoke Traders 2'; inp.dispatchEvent(new Event('input', { bubbles: true }));
                 // 25 Dec 2026 (John: "theme Color Change karne ke option nahi chal rahe"): picking a colour must also set the card theme.
-                var cb = Array.prototype.filter.call(document.querySelectorAll('button'), function (b) { var sp = b.firstElementChild; return /^(नीला|Blue)$/i.test(b.textContent.trim()) || (sp && /26,\s*86,\s*219|#1a56db/i.test(sp.getAttribute('style') || '') && /255,\s*255,\s*255|#fff/i.test(sp.getAttribute('style') || '')) })[0];
+                var cb = Array.prototype.filter.call(document.querySelectorAll('button'), function (b) { var sp = b.firstElementChild, st = (sp && sp.getAttribute('style')) || ''; return /width:\s*46px/.test(st) && /50%/.test(st) && /26,\s*86,\s*219|#1a56db/i.test(st) && /255,\s*255,\s*255|#ffffff/i.test(st); })[0];
                 if (!cb) return 'रंग वाला बटन (नीला) नहीं मिला'; cb.click();
                 var sv = Array.prototype.filter.call(document.querySelectorAll('button'), function (b) { return /सेव करें|save/i.test(b.textContent) }).pop();
                 if (!sv) return 'सेव बटन नहीं मिला';
