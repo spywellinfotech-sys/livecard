@@ -154,6 +154,48 @@ jobs:
               steps.push({ s: 'कार्ड एडिटर खुलता और सेव होता है · ' + label, ok: !n, n });
               await ctx.close();
             }
+            // 25 Dec 2026 (John: "kahi flow me ruk na jaye", "har angle se check"): the app download sheet (studio/lc-getapp.js).
+            // Android phone: home page button and livecard.in/getapp open the sheet with the 3 Play steps and the APK button;
+            // inside the LiveCard app and on a computer it must not open. Also checks the APK file itself downloads.
+            {
+              const ga = async (dev, path, init, tap) => {
+                const ctx = await b.newContext(DEV[dev]); if (init) await ctx.addInitScript(init);
+                const pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 120)));
+                let r = null;
+                try {
+                  await pg.goto(SITE + path + (path.includes('?') ? '&' : '?') + 'smoke=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 45000 });
+                  await pg.evaluate(() => { try { localStorage.setItem('lc_notrack', '1'); } catch (e) { } });
+                  if (tap) { await pg.waitForSelector(tap, { timeout: 20000 }); await pg.waitForFunction(() => !!window.LCGetApp, null, { timeout: 20000 }); await pg.evaluate((s) => document.querySelector(s).click(), tap); }
+                  await pg.waitForTimeout(2500);
+                  r = await pg.evaluate(() => { const w = document.getElementById('lc-ga'); const a = w ? [].map.call(w.querySelectorAll('a'), (x) => x.getAttribute('href') || '') : []; return { open: !!w, t: w ? w.innerText : '', a, url: location.pathname }; });
+                } catch (e) { r = { err: String(e.message || e).slice(0, 80) }; }
+                r.errs = errs; await ctx.close(); return r;
+              };
+              const need = (r) => { if (r.err) return 'नहीं खुला: ' + r.err; if (!r.open) return 'डाउनलोड पॉप-अप नहीं खुला';
+                const miss = [];
+                if (!r.a.some((h) => /groups\.google\.com\/g\/livecard-testers/.test(h))) miss.push('ग्रुप लिंक');
+                if (!r.a.some((h) => /play\.google\.com\/apps\/testing\/com\.spywell\.vicard/.test(h))) miss.push('टेस्टर लिंक');
+                if (!r.a.some((h) => /play\.google\.com\/store\/apps\/details\?id=com\.spywell\.vicard/.test(h))) miss.push('Play Store लिंक');
+                if (!r.a.some((h) => /livecard\.in\/app\/LiveCard\.apk/.test(h))) miss.push('APK बटन');
+                if (!r.errs.length) return miss.length ? 'नहीं मिला: ' + miss.join(', ') : '';
+                return miss.length ? 'नहीं मिला: ' + miss.join(', ') : 'JS गलती: ' + r.errs[0]; };
+              let r = await ga('फ़ोन Chrome', '/', null, '[data-lc-getapp]');
+              steps.push({ s: 'ऐप डाउनलोड पॉप-अप · होम पेज बटन · फ़ोन Chrome', ok: !need(r), n: need(r) });
+              r = await ga('फ़ोन Chrome', '/getapp/', null, null);
+              steps.push({ s: 'ऐप डाउनलोड पॉप-अप · livecard.in/getapp · फ़ोन Chrome', ok: !need(r), n: need(r) });
+              r = await ga('ऐप (WebView)', '/getapp/', 'window.ViNative={versionCode:function(){return 0}};', null);
+              let n = r.err ? 'नहीं खुला: ' + r.err : (r.open ? 'ऐप के अंदर पॉप-अप नहीं आना चाहिए था' : (/^\/studio\//.test(r.url) ? '' : 'ऐप में /studio/ पर नहीं गया'));
+              steps.push({ s: 'ऐप डाउनलोड पॉप-अप ऐप के अंदर नहीं आता · ऐप (WebView)', ok: !n, n });
+              r = await ga('कंप्यूटर', '/getapp/', null, null);
+              n = r.err ? 'नहीं खुला: ' + r.err : (r.open ? 'कंप्यूटर पर पॉप-अप नहीं आना चाहिए था' : '');
+              steps.push({ s: 'ऐप डाउनलोड पॉप-अप कंप्यूटर पर नहीं आता · कंप्यूटर', ok: !n, n });
+              try {
+                const h = await fetch(SITE + '/app/LiveCard.apk?smoke=' + Date.now(), { method: 'HEAD' });
+                const len = +(h.headers.get('content-length') || 0);
+                n = h.status !== 200 ? 'HTTP ' + h.status : (len && len < 1e6 ? 'फ़ाइल बहुत छोटी (' + len + ' bytes)' : '');
+              } catch (e) { n = 'नहीं खुली: ' + String(e.message || e).slice(0, 60); }
+              steps.push({ s: 'सीधा APK डाउनलोड (livecard.in/app/LiveCard.apk)', ok: !n, n });
+            }
             await b.close();
             // watchdog from outside the database (John: "Kisi bhi tarah system nahi rukna chahiye"): are the automatic jobs alive?
             try {
