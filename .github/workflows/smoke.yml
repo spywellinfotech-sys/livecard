@@ -129,8 +129,10 @@ jobs:
                 if (!inp) return 'एडिटर नहीं खुला';
                 inp.value = 'Smoke Traders 2'; inp.dispatchEvent(new Event('input', { bubbles: true }));
                 // 25 Dec 2026 (John: "theme Color Change karne ke option nahi chal rahe"): picking a colour must also set the card theme.
-                var cbs = Array.prototype.filter.call(document.querySelectorAll('button'), function (b) { var sp = b.firstElementChild, st = (sp && sp.getAttribute('style')) || ''; return /width:\s*46px/.test(st) && /50%/.test(st) && /26,\s*86,\s*219|#1a56db/i.test(st) && /255,\s*255,\s*255|#ffffff/i.test(st); }), cb = cbs[cbs.length - 1];
-                if (!cb) return 'रंग वाला बटन (नीला) नहीं मिला'; cb.click();
+                var cbs = document.querySelectorAll('[data-cp="card:blue"]'), cb = cbs[cbs.length - 1];
+                if (!cb) return 'कार्ड रंग वाला बटन (नीला) नहीं मिला'; cb.click();
+                var bgs = document.querySelectorAll('[data-cp="bg:black"]'), bgb = bgs[bgs.length - 1];
+                if (!bgb) return 'बैकग्राउंड रंग वाला बटन (काला) नहीं मिला'; bgb.click();
                 var sv = Array.prototype.filter.call(document.querySelectorAll('button'), function (b) { return /सेव करें|save/i.test(b.textContent) }).pop();
                 if (!sv) return 'सेव बटन नहीं मिला';
                 sv.click();
@@ -139,7 +141,7 @@ jobs:
                 var f = ((upd[0].content_json || {}).fields) || {};
                 if (f.business !== 'Smoke Traders 2') return 'बदली जानकारी सेव नहीं हुई';
                 var sty = ((upd[0].content_json || {}).style) || {};
-                if (sty.flip !== 'blue' || sty.ac !== '#1a56db') return 'रंग चुनने पर कार्ड का रंग सेव नहीं हुआ (' + cbs.length + ' ' + JSON.stringify(sty).slice(0, 90) + ' ' + upd.length + ')';
+                if (sty.flip !== 'blue' || sty.cbase !== '#1a56db' || sty.bg !== '#1c1c1e' || sty.fg !== '#f2efe6' || !sty.ac || sty.ac === '#1a56db') return 'कार्ड / बैकग्राउंड रंग सेव नहीं हुआ (' + JSON.stringify(sty).slice(0, 120) + ')';
                 return '';
               } catch (e) { return 'गलती: ' + String(e && e.message || e).slice(0, 100) }
             };
