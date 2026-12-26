@@ -43,8 +43,8 @@ jobs:
           // [label, path, check(text) -> '' when fine]
           const PAGES = [
             ['होम पेज', '/', (t) => /livecard/i.test(t) ? '' : 'LiveCard नहीं दिखा'],
-            ['स्टोर', '/store/', (t) => (/699/.test(t) && /1199|1,199/.test(t)) ? '' : 'PVC ₹699 / NFC ₹1199 नहीं दिखे'],
-            ['PVC कार्ड पेज', '/store/pvc-smart-card/', (t) => /699/.test(t) ? '' : '₹699 नहीं दिखा'],
+            ['स्टोर', '/store/', (t) => (/899/.test(t) && /1199|1,199/.test(t)) ? '' : 'PVC ₹899 / NFC ₹1199 नहीं दिखे'],
+            ['PVC कार्ड पेज', '/store/pvc-smart-card/', (t) => /899/.test(t) ? '' : '₹899 नहीं दिखा'],
             ['NFC कार्ड पेज', '/store/nfc-smart-card/', (t) => /1199|1,199/.test(t) ? '' : '₹1199 नहीं दिखा'],
             ['LiveCard का कार्ड', '/v/livecard', (t) => /livecard/i.test(t) ? '' : 'कार्ड नहीं खुला'],
             ['लीड फ़ॉर्म', '/lead/', (t) => t.length > 40 ? '' : 'खाली पेज'],
