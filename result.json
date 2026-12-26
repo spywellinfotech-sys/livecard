@@ -1,0 +1,2332 @@
+{
+ "ok": false,
+ "at": "2026-12-26T09:51:43.893Z",
+ "checked": 324,
+ "bad": [
+  {
+   "pass": "public",
+   "p": "/",
+   "w": 1280,
+   "kind": "d",
+   "issues": [
+    "स्क्रीन से 2107px चौड़ा: a. 1312"
+   ],
+   "text": "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\nFeatures\nDigital card\nScan\nPlans\nFAQ\nContact\n🤝 Become Reseller\nLogin\n",
+   "shot": "shots/public-1280_home.png"
+  },
+  {
+   "pass": "public",
+   "p": "/",
+   "w": 768,
+   "kind": "m",
+   "issues": [
+    "स्क्रीन से 315px चौड़ा: a. 3084"
+   ],
+   "text": "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\nFeatures\nDigital card\nScan\nPlans\nFAQ\nContact\n🤝 Become Reseller\nLogin\n",
+   "shot": "shots/public-768_home.png"
+  },
+  {
+   "pass": "public",
+   "p": "/",
+   "w": 1024,
+   "kind": "d",
+   "issues": [
+    "स्क्रीन से 2363px चौड़ा: a. 1033"
+   ],
+   "text": "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\nFeatures\nDigital card\nScan\nPlans\nFAQ\nContact\n🤝 Become Reseller\nLogin\n",
+   "shot": "shots/public-1024_home.png"
+  },
+  {
+   "pass": "public",
+   "p": "/",
+   "w": 1366,
+   "kind": "d",
+   "issues": [
+    "स्क्रीन से 2021px चौड़ा: a. 1409"
+   ],
+   "text": "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\nFeatures\nDigital card\nScan\nPlans\nFAQ\nContact\n🤝 Become Reseller\nLogin\n",
+   "shot": "shots/public-1366_home.png"
+  },
+  {
+   "pass": "public",
+   "p": "/",
+   "w": 1920,
+   "kind": "d",
+   "issues": [
+    "स्क्रीन से 1467px चौड़ा: a. 1985"
+   ],
+   "text": "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\nFeatures\nDigital card\nScan\nPlans\nFAQ\nContact\n🤝 Become Reseller\nLogin\n",
+   "shot": "shots/public-1920_home.png"
+  }
+ ],
+ "all": [
+  [
+   "public",
+   "/",
+   320,
+   0,
+   "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\n"
+  ],
+  [
+   "public",
+   "/",
+   390,
+   0,
+   "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\n"
+  ],
+  [
+   "public",
+   "/",
+   414,
+   0,
+   "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\n"
+  ],
+  [
+   "public",
+   "/",
+   360,
+   0,
+   "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\n"
+  ],
+  [
+   "public",
+   "/",
+   393,
+   0,
+   "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\n"
+  ],
+  [
+   "public",
+   "/",
+   1280,
+   1,
+   "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\n"
+  ],
+  [
+   "public",
+   "/",
+   768,
+   1,
+   "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\n"
+  ],
+  [
+   "public",
+   "/",
+   1024,
+   1,
+   "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\n"
+  ],
+  [
+   "public",
+   "/",
+   1366,
+   1,
+   "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\n"
+  ],
+  [
+   "public",
+   "/",
+   1920,
+   1,
+   "LiveCard\nEnglish\nहिन्दी\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nاردو\n"
+  ],
+  [
+   "public",
+   "/store/",
+   320,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़ि"
+  ],
+  [
+   "public",
+   "/store/",
+   414,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़ि"
+  ],
+  [
+   "public",
+   "/store/",
+   390,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़ि"
+  ],
+  [
+   "public",
+   "/store/",
+   360,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़ि"
+  ],
+  [
+   "public",
+   "/store/",
+   393,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़ि"
+  ],
+  [
+   "public",
+   "/store/",
+   1280,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़ि"
+  ],
+  [
+   "public",
+   "/store/",
+   1366,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़ि"
+  ],
+  [
+   "public",
+   "/store/",
+   1920,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़ि"
+  ],
+  [
+   "public",
+   "/store/",
+   1024,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़ि"
+  ],
+  [
+   "public",
+   "/store/",
+   768,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard Store · स्मार्ट विज़ि"
+  ],
+  [
+   "public",
+   "/store/pvc-smart-card/",
+   390,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PV"
+  ],
+  [
+   "public",
+   "/store/pvc-smart-card/",
+   320,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PV"
+  ],
+  [
+   "public",
+   "/store/pvc-smart-card/",
+   414,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PV"
+  ],
+  [
+   "public",
+   "/store/pvc-smart-card/",
+   393,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PV"
+  ],
+  [
+   "public",
+   "/store/pvc-smart-card/",
+   360,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PV"
+  ],
+  [
+   "public",
+   "/store/pvc-smart-card/",
+   1280,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PV"
+  ],
+  [
+   "public",
+   "/store/pvc-smart-card/",
+   1366,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PV"
+  ],
+  [
+   "public",
+   "/store/pvc-smart-card/",
+   1920,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PV"
+  ],
+  [
+   "public",
+   "/store/pvc-smart-card/",
+   1024,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PV"
+  ],
+  [
+   "public",
+   "/store/pvc-smart-card/",
+   768,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard PV"
+  ],
+  [
+   "public",
+   "/store/nfc-smart-card/",
+   390,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NF"
+  ],
+  [
+   "public",
+   "/store/nfc-smart-card/",
+   393,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NF"
+  ],
+  [
+   "public",
+   "/store/nfc-smart-card/",
+   360,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NF"
+  ],
+  [
+   "public",
+   "/store/nfc-smart-card/",
+   414,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NF"
+  ],
+  [
+   "public",
+   "/store/nfc-smart-card/",
+   320,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NF"
+  ],
+  [
+   "public",
+   "/store/nfc-smart-card/",
+   1280,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NF"
+  ],
+  [
+   "public",
+   "/store/nfc-smart-card/",
+   1024,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NF"
+  ],
+  [
+   "public",
+   "/store/nfc-smart-card/",
+   1366,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NF"
+  ],
+  [
+   "public",
+   "/store/nfc-smart-card/",
+   1920,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NF"
+  ],
+  [
+   "public",
+   "/store/nfc-smart-card/",
+   768,
+   0,
+   "LiveCard Store\n🛒 0\nLiveCard › Store › LiveCard NF"
+  ],
+  [
+   "public",
+   "/v/livecard",
+   414,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/livecard",
+   320,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/livecard",
+   390,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/livecard",
+   360,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/livecard",
+   1280,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/livecard",
+   1366,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/livecard",
+   393,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/livecard",
+   1024,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/livecard",
+   768,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/livecard",
+   1920,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/9837900303",
+   414,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/9837900303",
+   320,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/9837900303",
+   390,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/9837900303",
+   360,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/9837900303",
+   1280,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/9837900303",
+   1366,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/9837900303",
+   1024,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/9837900303",
+   393,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/v/9837900303",
+   768,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/studio/",
+   414,
+   0,
+   "LiveCard\n📲 Get app\n🆓 Make your free digital card"
+  ],
+  [
+   "public",
+   "/studio/",
+   320,
+   0,
+   "LiveCard\n📲 Get app\n🆓 Make your free digital card"
+  ],
+  [
+   "public",
+   "/v/9837900303",
+   1920,
+   0,
+   "🌐 Language\nहिन्दी\nEnglish\nਪੰਜਾਬੀ\nमराठी\nગુજરાતી\nار"
+  ],
+  [
+   "public",
+   "/studio/",
+   390,
+   0,
+   "LiveCard\n📲 Get app\n🆓 Make your free digital card"
+  ],
+  [
+   "public",
+   "/studio/",
+   1366,
+   0,
+   "LiveCard\n📲 Install\n🆓 Make your free digital card"
+  ],
+  [
+   "public",
+   "/studio/",
+   360,
+   0,
+   "LiveCard\n📲 Get app\n🆓 Make your free digital card"
+  ],
+  [
+   "public",
+   "/studio/",
+   1280,
+   0,
+   "LiveCard\n📲 Install\n🆓 Make your free digital card"
+  ],
+  [
+   "public",
+   "/studio/",
+   1024,
+   0,
+   "LiveCard\n📲 Install\n🆓 Make your free digital card"
+  ],
+  [
+   "public",
+   "/studio/",
+   393,
+   0,
+   "LiveCard\n📧 Start with your email\nℹ️ Google login "
+  ],
+  [
+   "public",
+   "/studio/",
+   768,
+   0,
+   "LiveCard\n📲 Get app\n🆓 Make your free digital card"
+  ],
+  [
+   "public",
+   "/studio/",
+   1920,
+   0,
+   "LiveCard\n📲 Install\n🆓 Make your free digital card"
+  ],
+  [
+   "public",
+   "/studio/store/view/?s=9837900303",
+   1024,
+   0,
+   "SpyWell InfoTech\n🛒 Online Store\n🌐 Our website\n📇"
+  ],
+  [
+   "public",
+   "/studio/store/view/?s=9837900303",
+   320,
+   0,
+   "SpyWell InfoTech\n🛒 Online Store\n🌐 Our website\n📇"
+  ],
+  [
+   "public",
+   "/studio/store/view/?s=9837900303",
+   1280,
+   0,
+   "SpyWell InfoTech\n🛒 Online Store\n🌐 Our website\n📇"
+  ],
+  [
+   "public",
+   "/studio/store/view/?s=9837900303",
+   390,
+   0,
+   "SpyWell InfoTech\n🛒 Online Store\n🌐 Our website\n📇"
+  ],
+  [
+   "public",
+   "/studio/store/view/?s=9837900303",
+   414,
+   0,
+   "SpyWell InfoTech\n🛒 Online Store\n🌐 Our website\n📇"
+  ],
+  [
+   "public",
+   "/studio/store/view/?s=9837900303",
+   360,
+   0,
+   "SpyWell InfoTech\n🛒 Online Store\n🌐 Our website\n📇"
+  ],
+  [
+   "public",
+   "/studio/store/view/?s=9837900303",
+   1366,
+   0,
+   "SpyWell InfoTech\n🛒 Online Store\n🌐 Our website\n📇"
+  ],
+  [
+   "public",
+   "/studio/store/view/?s=9837900303",
+   393,
+   0,
+   "SpyWell InfoTech\n🛒 Online Store\n🌐 Our website\n📇"
+  ],
+  [
+   "public",
+   "/studio/store/view/?s=9837900303",
+   768,
+   0,
+   "SpyWell InfoTech\n🛒 Online Store\n🌐 Our website\n📇"
+  ],
+  [
+   "public",
+   "/studio/store/view/?s=9837900303",
+   1920,
+   0,
+   "SpyWell InfoTech\n🛒 Online Store\n🌐 Our website\n📇"
+  ],
+  [
+   "public",
+   "/lead/",
+   1280,
+   0,
+   "LiveCard\nअपना डिजिटल कार्ड\nबनवाइए\n\nGet your LiveCa"
+  ],
+  [
+   "public",
+   "/lead/",
+   1024,
+   0,
+   "LiveCard\nअपना डिजिटल कार्ड\nबनवाइए\n\nGet your LiveCa"
+  ],
+  [
+   "public",
+   "/lead/",
+   320,
+   0,
+   "LiveCard\nअपना डिजिटल कार्ड\nबनवाइए\n\nGet your LiveCa"
+  ],
+  [
+   "public",
+   "/lead/",
+   390,
+   0,
+   "LiveCard\nअपना डिजिटल कार्ड\nबनवाइए\n\nGet your LiveCa"
+  ],
+  [
+   "public",
+   "/lead/",
+   414,
+   0,
+   "LiveCard\nअपना डिजिटल कार्ड\nबनवाइए\n\nGet your LiveCa"
+  ],
+  [
+   "public",
+   "/lead/",
+   360,
+   0,
+   "LiveCard\nअपना डिजिटल कार्ड\nबनवाइए\n\nGet your LiveCa"
+  ],
+  [
+   "public",
+   "/lead/",
+   393,
+   0,
+   "LiveCard\nअपना डिजिटल कार्ड\nबनवाइए\n\nGet your LiveCa"
+  ],
+  [
+   "public",
+   "/lead/",
+   768,
+   0,
+   "LiveCard\nअपना डिजिटल कार्ड\nबनवाइए\n\nGet your LiveCa"
+  ],
+  [
+   "public",
+   "/lead/",
+   1366,
+   0,
+   "LiveCard\nअपना डिजिटल कार्ड\nबनवाइए\n\nGet your LiveCa"
+  ],
+  [
+   "public",
+   "/lead/",
+   1920,
+   0,
+   "LiveCard\nअपना डिजिटल कार्ड\nबनवाइए\n\nGet your LiveCa"
+  ],
+  [
+   "public",
+   "/free/",
+   1280,
+   0,
+   "LiveCard\nअपना डिजिटल विज़िटिंग कार्ड\nफ़्री में पाए"
+  ],
+  [
+   "public",
+   "/free/",
+   320,
+   0,
+   "LiveCard\nअपना डिजिटल विज़िटिंग कार्ड\nफ़्री में पाए"
+  ],
+  [
+   "public",
+   "/free/",
+   414,
+   0,
+   "LiveCard\nअपना डिजिटल विज़िटिंग कार्ड\nफ़्री में पाए"
+  ],
+  [
+   "public",
+   "/free/",
+   390,
+   0,
+   "LiveCard\nअपना डिजिटल विज़िटिंग कार्ड\nफ़्री में पाए"
+  ],
+  [
+   "public",
+   "/free/",
+   1024,
+   0,
+   "LiveCard\nअपना डिजिटल विज़िटिंग कार्ड\nफ़्री में पाए"
+  ],
+  [
+   "public",
+   "/free/",
+   1366,
+   0,
+   "LiveCard\nअपना डिजिटल विज़िटिंग कार्ड\nफ़्री में पाए"
+  ],
+  [
+   "public",
+   "/free/",
+   360,
+   0,
+   "LiveCard\nअपना डिजिटल विज़िटिंग कार्ड\nफ़्री में पाए"
+  ],
+  [
+   "public",
+   "/free/",
+   393,
+   0,
+   "LiveCard\nअपना डिजिटल विज़िटिंग कार्ड\nफ़्री में पाए"
+  ],
+  [
+   "public",
+   "/free/",
+   1920,
+   0,
+   "LiveCard\nअपना डिजिटल विज़िटिंग कार्ड\nफ़्री में पाए"
+  ],
+  [
+   "public",
+   "/free/",
+   768,
+   0,
+   "LiveCard\nअपना डिजिटल विज़िटिंग कार्ड\nफ़्री में पाए"
+  ],
+  [
+   "public",
+   "/admin/",
+   1280,
+   0,
+   "LiveCard Admin\n\nसिर्फ़ एडमिन के लिए। यूज़र वाला Li"
+  ],
+  [
+   "public",
+   "/admin/",
+   1024,
+   0,
+   "LiveCard Admin\n\nसिर्फ़ एडमिन के लिए। यूज़र वाला Li"
+  ],
+  [
+   "public",
+   "/admin/",
+   414,
+   0,
+   "LiveCard Admin\n\nसिर्फ़ एडमिन के लिए। यूज़र वाला Li"
+  ],
+  [
+   "public",
+   "/admin/",
+   320,
+   0,
+   "LiveCard Admin\n\nसिर्फ़ एडमिन के लिए। यूज़र वाला Li"
+  ],
+  [
+   "public",
+   "/admin/",
+   390,
+   0,
+   "LiveCard Admin\n\nसिर्फ़ एडमिन के लिए। यूज़र वाला Li"
+  ],
+  [
+   "public",
+   "/admin/",
+   1920,
+   0,
+   "LiveCard Admin\n\nसिर्फ़ एडमिन के लिए। यूज़र वाला Li"
+  ],
+  [
+   "public",
+   "/admin/",
+   768,
+   0,
+   "LiveCard Admin\n\nसिर्फ़ एडमिन के लिए। यूज़र वाला Li"
+  ],
+  [
+   "public",
+   "/admin/",
+   1366,
+   0,
+   "LiveCard Admin\n\nसिर्फ़ एडमिन के लिए। यूज़र वाला Li"
+  ],
+  [
+   "public",
+   "/admin/",
+   360,
+   0,
+   "LiveCard Admin\n\nसिर्फ़ एडमिन के लिए। यूज़र वाला Li"
+  ],
+  [
+   "public",
+   "/admin/",
+   393,
+   0,
+   "LiveCard Admin\n\nसिर्फ़ एडमिन के लिए। यूज़र वाला Li"
+  ],
+  [
+   "public",
+   "/studio/printer/?p=0000000000000000000000000000000000000000",
+   320,
+   0,
+   "🖨️ प्रिंटर पैनल\nयह डैशबोर्ड लिंक अब नहीं चलता। Li"
+  ],
+  [
+   "public",
+   "/studio/printer/?p=0000000000000000000000000000000000000000",
+   768,
+   0,
+   "🖨️ प्रिंटर पैनल\nयह डैशबोर्ड लिंक अब नहीं चलता। Li"
+  ],
+  [
+   "public",
+   "/studio/printer/?p=0000000000000000000000000000000000000000",
+   1024,
+   0,
+   "🖨️ प्रिंटर पैनल\nयह डैशबोर्ड लिंक अब नहीं चलता। Li"
+  ],
+  [
+   "public",
+   "/studio/printer/?p=0000000000000000000000000000000000000000",
+   1280,
+   0,
+   "🖨️ प्रिंटर पैनल\nयह डैशबोर्ड लिंक अब नहीं चलता। Li"
+  ],
+  [
+   "public",
+   "/studio/printer/?p=0000000000000000000000000000000000000000",
+   393,
+   0,
+   "🖨️ प्रिंटर पैनल\nयह डैशबोर्ड लिंक अब नहीं चलता। Li"
+  ],
+  [
+   "public",
+   "/studio/printer/?p=0000000000000000000000000000000000000000",
+   414,
+   0,
+   "🖨️ प्रिंटर पैनल\nयह डैशबोर्ड लिंक अब नहीं चलता। Li"
+  ],
+  [
+   "public",
+   "/studio/printer/?p=0000000000000000000000000000000000000000",
+   390,
+   0,
+   "🖨️ प्रिंटर पैनल\nयह डैशबोर्ड लिंक अब नहीं चलता। Li"
+  ],
+  [
+   "public",
+   "/studio/printer/?p=0000000000000000000000000000000000000000",
+   360,
+   0,
+   "🖨️ प्रिंटर पैनल\nयह डैशबोर्ड लिंक अब नहीं चलता। Li"
+  ],
+  [
+   "public",
+   "/studio/printer/?p=0000000000000000000000000000000000000000",
+   1366,
+   0,
+   "🖨️ प्रिंटर पैनल\nयह डैशबोर्ड लिंक अब नहीं चलता। Li"
+  ],
+  [
+   "public",
+   "/studio/printer/?p=0000000000000000000000000000000000000000",
+   1920,
+   0,
+   "🖨️ प्रिंटर पैनल\nयह डैशबोर्ड लिंक अब नहीं चलता। Li"
+  ],
+  [
+   "public",
+   "/privacy/",
+   1280,
+   0,
+   "LiveCard\nOpen app →\nPrivacy Policy\nTerms of Use\nDi"
+  ],
+  [
+   "public",
+   "/privacy/",
+   320,
+   0,
+   "LiveCard\nOpen app →\nPrivacy Policy\nTerms of Use\nDi"
+  ],
+  [
+   "public",
+   "/privacy/",
+   1024,
+   0,
+   "LiveCard\nOpen app →\nPrivacy Policy\nTerms of Use\nDi"
+  ],
+  [
+   "public",
+   "/privacy/",
+   414,
+   0,
+   "LiveCard\nOpen app →\nPrivacy Policy\nTerms of Use\nDi"
+  ],
+  [
+   "public",
+   "/privacy/",
+   393,
+   0,
+   "LiveCard\nOpen app →\nPrivacy Policy\nTerms of Use\nDi"
+  ],
+  [
+   "public",
+   "/privacy/",
+   390,
+   0,
+   "LiveCard\nOpen app →\nPrivacy Policy\nTerms of Use\nDi"
+  ],
+  [
+   "public",
+   "/privacy/",
+   768,
+   0,
+   "LiveCard\nOpen app →\nPrivacy Policy\nTerms of Use\nDi"
+  ],
+  [
+   "public",
+   "/privacy/",
+   360,
+   0,
+   "LiveCard\nOpen app →\nPrivacy Policy\nTerms of Use\nDi"
+  ],
+  [
+   "public",
+   "/privacy/",
+   1366,
+   0,
+   "LiveCard\nOpen app →\nPrivacy Policy\nTerms of Use\nDi"
+  ],
+  [
+   "public",
+   "/privacy/",
+   1920,
+   0,
+   "LiveCard\nOpen app →\nPrivacy Policy\nTerms of Use\nDi"
+  ],
+  [
+   "public",
+   "/how-it-works/",
+   360,
+   0,
+   "LiveCard\nLogin\nHome › How LiveCard Works\nHow LiveC"
+  ],
+  [
+   "public",
+   "/how-it-works/",
+   768,
+   0,
+   "LiveCard\nLogin\nHome › How LiveCard Works\nHow LiveC"
+  ],
+  [
+   "public",
+   "/how-it-works/",
+   1366,
+   0,
+   "LiveCard\nLogin\nHome › How LiveCard Works\nHow LiveC"
+  ],
+  [
+   "public",
+   "/how-it-works/",
+   1920,
+   0,
+   "LiveCard\nLogin\nHome › How LiveCard Works\nHow LiveC"
+  ],
+  [
+   "public",
+   "/how-it-works/",
+   1280,
+   0,
+   "LiveCard\nLogin\nHome › How LiveCard Works\nHow LiveC"
+  ],
+  [
+   "public",
+   "/how-it-works/",
+   320,
+   0,
+   "LiveCard\nLogin\nHome › How LiveCard Works\nHow LiveC"
+  ],
+  [
+   "public",
+   "/how-it-works/",
+   1024,
+   0,
+   "LiveCard\nLogin\nHome › How LiveCard Works\nHow LiveC"
+  ],
+  [
+   "public",
+   "/how-it-works/",
+   414,
+   0,
+   "LiveCard\nLogin\nHome › How LiveCard Works\nHow LiveC"
+  ],
+  [
+   "public",
+   "/how-it-works/",
+   390,
+   0,
+   "LiveCard\nLogin\nHome › How LiveCard Works\nHow LiveC"
+  ],
+  [
+   "public",
+   "/how-it-works/",
+   393,
+   0,
+   "LiveCard\nLogin\nHome › How LiveCard Works\nHow LiveC"
+  ],
+  [
+   "public",
+   "/plans/",
+   390,
+   0,
+   "LiveCard\nLogin\nEverything is FREE\n\nLaunch offer: a"
+  ],
+  [
+   "public",
+   "/plans/",
+   393,
+   0,
+   "LiveCard\nLogin\nEverything is FREE\n\nLaunch offer: a"
+  ],
+  [
+   "public",
+   "/plans/",
+   360,
+   0,
+   "LiveCard\nLogin\nEverything is FREE\n\nLaunch offer: a"
+  ],
+  [
+   "public",
+   "/plans/",
+   768,
+   0,
+   "LiveCard\nLogin\nEverything is FREE\n\nLaunch offer: a"
+  ],
+  [
+   "public",
+   "/plans/",
+   1366,
+   0,
+   "LiveCard\nLogin\nEverything is FREE\n\nLaunch offer: a"
+  ],
+  [
+   "public",
+   "/plans/",
+   1280,
+   0,
+   "LiveCard\nLogin\nEverything is FREE\n\nLaunch offer: a"
+  ],
+  [
+   "public",
+   "/plans/",
+   320,
+   0,
+   "LiveCard\nLogin\nEverything is FREE\n\nLaunch offer: a"
+  ],
+  [
+   "public",
+   "/plans/",
+   414,
+   0,
+   "LiveCard\nLogin\nEverything is FREE\n\nLaunch offer: a"
+  ],
+  [
+   "public",
+   "/plans/",
+   1024,
+   0,
+   "LiveCard\nLogin\nEverything is FREE\n\nLaunch offer: a"
+  ],
+  [
+   "public",
+   "/plans/",
+   1920,
+   0,
+   "LiveCard\nLogin\nEverything is FREE\n\nLaunch offer: a"
+  ],
+  [
+   "public",
+   "/reseller/",
+   390,
+   0,
+   "LiveCard\nLogin\n🤝 LiveCard रीसेलर बनें\n\nअपने शहर म"
+  ],
+  [
+   "public",
+   "/reseller/",
+   1024,
+   0,
+   "LiveCard\nLogin\n🤝 LiveCard रीसेलर बनें\n\nअपने शहर म"
+  ],
+  [
+   "public",
+   "/reseller/",
+   393,
+   0,
+   "LiveCard\nLogin\n🤝 LiveCard रीसेलर बनें\n\nअपने शहर म"
+  ],
+  [
+   "public",
+   "/reseller/",
+   360,
+   0,
+   "LiveCard\nLogin\n🤝 LiveCard रीसेलर बनें\n\nअपने शहर म"
+  ],
+  [
+   "public",
+   "/reseller/",
+   1920,
+   0,
+   "LiveCard\nLogin\n🤝 LiveCard रीसेलर बनें\n\nअपने शहर म"
+  ],
+  [
+   "public",
+   "/reseller/",
+   1280,
+   0,
+   "LiveCard\nLogin\n🤝 LiveCard रीसेलर बनें\n\nअपने शहर म"
+  ],
+  [
+   "public",
+   "/reseller/",
+   320,
+   0,
+   "LiveCard\nLogin\n🤝 LiveCard रीसेलर बनें\n\nअपने शहर म"
+  ],
+  [
+   "public",
+   "/reseller/",
+   768,
+   0,
+   "LiveCard\nLogin\n🤝 LiveCard रीसेलर बनें\n\nअपने शहर म"
+  ],
+  [
+   "public",
+   "/reseller/",
+   414,
+   0,
+   "LiveCard\nLogin\n🤝 LiveCard रीसेलर बनें\n\nअपने शहर म"
+  ],
+  [
+   "public",
+   "/reseller/",
+   1366,
+   0,
+   "LiveCard\nLogin\n🤝 LiveCard रीसेलर बनें\n\nअपने शहर म"
+  ],
+  [
+   "app",
+   "/studio/",
+   393,
+   0,
+   "LiveCard\n👋 Welcome, Layout!\nYour Identity. Your D"
+  ],
+  [
+   "app",
+   "/studio/",
+   1024,
+   0,
+   "LiveCard\n📲 Install\n👋 Welcome, Layout!\nYour Ident"
+  ],
+  [
+   "app",
+   "/studio/",
+   390,
+   0,
+   "LiveCard\n📲 Get app\n👋 Welcome, Layout!\nYour Ident"
+  ],
+  [
+   "app",
+   "/studio/",
+   1280,
+   0,
+   "LiveCard\n📲 Install\n👋 Welcome, Layout!\nYour Ident"
+  ],
+  [
+   "app",
+   "/studio/",
+   320,
+   0,
+   "LiveCard\n📲 Get app\n👋 Welcome, Layout!\nYour Ident"
+  ],
+  [
+   "app",
+   "/studio/",
+   414,
+   0,
+   "LiveCard\n📲 Get app\n👋 Welcome, Layout!\nYour Ident"
+  ],
+  [
+   "app",
+   "/studio/",
+   360,
+   0,
+   "LiveCard\n📲 Get app\n👋 Welcome, Layout!\nYour Ident"
+  ],
+  [
+   "app",
+   "/studio/",
+   768,
+   0,
+   "LiveCard\n📲 Get app\n👋 Welcome, Layout!\nYour Ident"
+  ],
+  [
+   "app",
+   "/studio/",
+   1366,
+   0,
+   "LiveCard\n📲 Install\n👋 Welcome, Layout!\nYour Ident"
+  ],
+  [
+   "app",
+   "/studio/",
+   1920,
+   0,
+   "LiveCard\n📲 Install\n👋 Welcome, Layout!\nYour Ident"
+  ],
+  [
+   "app",
+   "/studio/admin/",
+   393,
+   0,
+   "LiveCard · एडमिन\n+\n👤 User मोड\nइस पेज को खोलने की "
+  ],
+  [
+   "app",
+   "/studio/admin/",
+   1024,
+   0,
+   "LiveCard · एडमिन\n+\n👤 User मोड\n0\nग्राहक\n0\nप्रकाशित"
+  ],
+  [
+   "app",
+   "/studio/admin/",
+   390,
+   0,
+   "LiveCard · एडमिन\n+\n👤 User मोड\n0\nग्राहक\n0\nप्रकाशित"
+  ],
+  [
+   "app",
+   "/studio/admin/",
+   1280,
+   0,
+   "LiveCard · एडमिन\n+\n👤 User मोड\n0\nग्राहक\n0\nप्रकाशित"
+  ],
+  [
+   "app",
+   "/studio/admin/",
+   414,
+   0,
+   "LiveCard · एडमिन\n+\n👤 User मोड\n0\nग्राहक\n0\nप्रकाशित"
+  ],
+  [
+   "app",
+   "/studio/admin/",
+   320,
+   0,
+   "LiveCard · एडमिन\n+\n👤 User मोड\n0\nग्राहक\n0\nप्रकाशित"
+  ],
+  [
+   "app",
+   "/studio/admin/",
+   360,
+   0,
+   "LiveCard · एडमिन\n+\n👤 User मोड\n0\nग्राहक\n0\nप्रकाशित"
+  ],
+  [
+   "app",
+   "/studio/admin/",
+   768,
+   0,
+   "LiveCard · एडमिन\n+\n👤 User मोड\n0\nग्राहक\n0\nप्रकाशित"
+  ],
+  [
+   "app",
+   "/studio/admin/",
+   1366,
+   0,
+   "LiveCard · एडमिन\n+\n👤 User मोड\n0\nग्राहक\n0\nप्रकाशित"
+  ],
+  [
+   "app",
+   "/studio/admin/",
+   1920,
+   0,
+   "LiveCard · एडमिन\n+\n👤 User मोड\n0\nग्राहक\n0\nप्रकाशित"
+  ],
+  [
+   "app",
+   "/studio/printers/",
+   1024,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n+\n0\nसौंपने बाकी\n0\nछपाई म"
+  ],
+  [
+   "app",
+   "/studio/printers/",
+   393,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n+\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/printers/",
+   390,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n+\n0\nसौंपने बाकी\n0\nछपाई म"
+  ],
+  [
+   "app",
+   "/studio/printers/",
+   1280,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n+\n0\nसौंपने बाकी\n0\nछपाई म"
+  ],
+  [
+   "app",
+   "/studio/printers/",
+   414,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n+\n0\nसौंपने बाकी\n0\nछपाई म"
+  ],
+  [
+   "app",
+   "/studio/printers/",
+   320,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n+\n0\nसौंपने बाकी\n0\nछपाई म"
+  ],
+  [
+   "app",
+   "/studio/printers/",
+   360,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n+\n0\nसौंपने बाकी\n0\nछपाई म"
+  ],
+  [
+   "app",
+   "/studio/printers/",
+   1366,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n+\n0\nसौंपने बाकी\n0\nछपाई म"
+  ],
+  [
+   "app",
+   "/studio/printers/",
+   768,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n+\n0\nसौंपने बाकी\n0\nछपाई म"
+  ],
+  [
+   "app",
+   "/studio/setup/",
+   1024,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/printers/",
+   1920,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n+\n0\nसौंपने बाकी\n0\nछपाई म"
+  ],
+  [
+   "app",
+   "/studio/setup/",
+   393,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/setup/",
+   390,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/setup/",
+   1280,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/setup/",
+   414,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/setup/",
+   320,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/setup/",
+   360,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/setup/",
+   1366,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/setup/",
+   768,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/setup/",
+   1920,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/printer/",
+   1024,
+   0,
+   "←\n🖨️ प्रिंटर पैनल\n🖨️ undefined\n· PVC ₹0 / NFC ₹0"
+  ],
+  [
+   "app",
+   "/studio/printer/",
+   393,
+   0,
+   "←\n🖨️ प्रिंटर पैनल\n🖨️ undefined\n· PVC ₹0 / NFC ₹0"
+  ],
+  [
+   "app",
+   "/studio/printer/",
+   390,
+   0,
+   "←\n🖨️ प्रिंटर पैनल\n🖨️ undefined\n· PVC ₹0 / NFC ₹0"
+  ],
+  [
+   "app",
+   "/studio/printer/",
+   1280,
+   0,
+   "←\n🖨️ प्रिंटर पैनल\n🖨️ undefined\n· PVC ₹0 / NFC ₹0"
+  ],
+  [
+   "app",
+   "/studio/printer/",
+   414,
+   0,
+   "←\n🖨️ प्रिंटर पैनल\n🖨️ undefined\n· PVC ₹0 / NFC ₹0"
+  ],
+  [
+   "app",
+   "/studio/printer/",
+   320,
+   0,
+   "←\n🖨️ प्रिंटर पैनल\n🖨️ undefined\n· PVC ₹0 / NFC ₹0"
+  ],
+  [
+   "app",
+   "/studio/printer/",
+   360,
+   0,
+   "←\n🖨️ प्रिंटर पैनल\n🖨️ undefined\n· PVC ₹0 / NFC ₹0"
+  ],
+  [
+   "app",
+   "/studio/printer/",
+   1366,
+   0,
+   "←\n🖨️ प्रिंटर पैनल\n🖨️ undefined\n· PVC ₹0 / NFC ₹0"
+  ],
+  [
+   "app",
+   "/studio/printer/",
+   768,
+   0,
+   "←\n🖨️ प्रिंटर पैनल\n🖨️ undefined\n· PVC ₹0 / NFC ₹0"
+  ],
+  [
+   "app",
+   "/studio/printer/",
+   1920,
+   0,
+   "←\n🖨️ प्रिंटर पैनल\n🖨️ undefined\n· PVC ₹0 / NFC ₹0"
+  ],
+  [
+   "app",
+   "/studio/insights/",
+   1024,
+   0,
+   "This link is not valid\nAsk the sender for the full"
+  ],
+  [
+   "app",
+   "/studio/insights/",
+   390,
+   0,
+   "This link is not valid\nAsk the sender for the full"
+  ],
+  [
+   "app",
+   "/studio/insights/",
+   393,
+   0,
+   "This link is not valid\nAsk the sender for the full"
+  ],
+  [
+   "app",
+   "/studio/insights/",
+   1280,
+   0,
+   "This link is not valid\nAsk the sender for the full"
+  ],
+  [
+   "app",
+   "/studio/insights/",
+   414,
+   0,
+   "This link is not valid\nAsk the sender for the full"
+  ],
+  [
+   "app",
+   "/studio/insights/",
+   320,
+   0,
+   "This link is not valid\nAsk the sender for the full"
+  ],
+  [
+   "app",
+   "/studio/insights/",
+   360,
+   0,
+   "This link is not valid\nAsk the sender for the full"
+  ],
+  [
+   "app",
+   "/studio/insights/",
+   1366,
+   0,
+   "This link is not valid\nAsk the sender for the full"
+  ],
+  [
+   "app",
+   "/studio/insights/",
+   768,
+   0,
+   "This link is not valid\nAsk the sender for the full"
+  ],
+  [
+   "app",
+   "/studio/insights/",
+   1920,
+   0,
+   "This link is not valid\nAsk the sender for the full"
+  ],
+  [
+   "app",
+   "/studio/smartorders/",
+   1024,
+   0,
+   "←\n💳 Smart Card Orders\nNFC\n+\n🟡 चालू ऑर्डर\n📋 सभी\n"
+  ],
+  [
+   "app",
+   "/studio/smartorders/",
+   390,
+   0,
+   "←\n💳 Smart Card Orders\nNFC\n+\n🟡 चालू ऑर्डर\n📋 सभी\n"
+  ],
+  [
+   "app",
+   "/studio/smartorders/",
+   393,
+   0,
+   "←\n💳 Smart Card Orders\nNFC\n+\nसिर्फ़ एडमिन के लिए।"
+  ],
+  [
+   "app",
+   "/studio/smartorders/",
+   1280,
+   0,
+   "←\n💳 Smart Card Orders\nNFC\n+\n🟡 चालू ऑर्डर\n📋 सभी\n"
+  ],
+  [
+   "app",
+   "/studio/smartorders/",
+   320,
+   0,
+   "←\n💳 Smart Card Orders\nNFC\n+\n🟡 चालू ऑर्डर\n📋 सभी\n"
+  ],
+  [
+   "app",
+   "/studio/smartorders/",
+   414,
+   0,
+   "←\n💳 Smart Card Orders\nNFC\n+\n🟡 चालू ऑर्डर\n📋 सभी\n"
+  ],
+  [
+   "app",
+   "/studio/smartorders/",
+   360,
+   0,
+   "←\n💳 Smart Card Orders\nNFC\n+\n🟡 चालू ऑर्डर\n📋 सभी\n"
+  ],
+  [
+   "app",
+   "/studio/smartorders/",
+   1366,
+   0,
+   "←\n💳 Smart Card Orders\nNFC\n+\n🟡 चालू ऑर्डर\n📋 सभी\n"
+  ],
+  [
+   "app",
+   "/studio/smartorders/",
+   768,
+   0,
+   "←\n💳 Smart Card Orders\nNFC\n+\n🟡 चालू ऑर्डर\n📋 सभी\n"
+  ],
+  [
+   "app",
+   "/studio/smartorders/",
+   1920,
+   0,
+   "←\n💳 Smart Card Orders\nNFC\n+\n🟡 चालू ऑर्डर\n📋 सभी\n"
+  ],
+  [
+   "app",
+   "/studio/leads/",
+   390,
+   0,
+   "🎯 Buy Leads\n← होम\n🎯 Buy Leads जल्द आ रहा है\nयह स"
+  ],
+  [
+   "app",
+   "/studio/leads/",
+   1024,
+   0,
+   "🎯 Buy Leads\n← होम\n🎯 Buy Leads जल्द आ रहा है\nयह स"
+  ],
+  [
+   "app",
+   "/studio/leads/",
+   393,
+   0,
+   "🎯 Buy Leads\n← होम\n🎯 Buy Leads जल्द आ रहा है\nयह स"
+  ],
+  [
+   "app",
+   "/studio/leads/",
+   1280,
+   0,
+   "🎯 Buy Leads\n← होम\n🎯 Buy Leads जल्द आ रहा है\nयह स"
+  ],
+  [
+   "app",
+   "/studio/leads/",
+   320,
+   0,
+   "🎯 Buy Leads\n← होम\n🎯 Buy Leads जल्द आ रहा है\nयह स"
+  ],
+  [
+   "app",
+   "/studio/leads/",
+   414,
+   0,
+   "🎯 Buy Leads\n← होम\n🎯 Buy Leads जल्द आ रहा है\nयह स"
+  ],
+  [
+   "app",
+   "/studio/leads/",
+   360,
+   0,
+   "🎯 Buy Leads\n← होम\n🎯 Buy Leads जल्द आ रहा है\nयह स"
+  ],
+  [
+   "app",
+   "/studio/leads/",
+   1366,
+   0,
+   "🎯 Buy Leads\n← होम\n🎯 Buy Leads जल्द आ रहा है\nयह स"
+  ],
+  [
+   "app",
+   "/studio/leads/",
+   768,
+   0,
+   "🎯 Buy Leads\n← होम\n🎯 Buy Leads जल्द आ रहा है\nयह स"
+  ],
+  [
+   "app",
+   "/studio/leads/",
+   1920,
+   0,
+   "🎯 Buy Leads\n← होम\n🎯 Buy Leads जल्द आ रहा है\nयह स"
+  ],
+  [
+   "app",
+   "/studio/address/",
+   320,
+   0,
+   "🏠 Address Card\n← होम\nअपने घर का Address cards की "
+  ],
+  [
+   "app",
+   "/studio/address/",
+   414,
+   0,
+   "🏠 Address Card\n← होम\nअपने घर का Address cards की "
+  ],
+  [
+   "app",
+   "/studio/address/",
+   1280,
+   0,
+   "🏠 Address Card\n← होम\nअपने घर का Address cards की "
+  ],
+  [
+   "app",
+   "/studio/address/",
+   390,
+   0,
+   "🏠 Address Card\n← होम\nअपने घर का Address cards की "
+  ],
+  [
+   "app",
+   "/studio/address/",
+   1024,
+   0,
+   "🏠 Address Card\n← होम\nअपने घर का Address cards की "
+  ],
+  [
+   "app",
+   "/studio/address/",
+   360,
+   0,
+   "🏠 Address Card\n← होम\nअपने घर का Address cards की "
+  ],
+  [
+   "app",
+   "/studio/address/",
+   393,
+   0,
+   "🏠 Address Card\n← होम\nअपने घर का Address cards की "
+  ],
+  [
+   "app",
+   "/studio/address/",
+   1366,
+   0,
+   "🏠 Address Card\n← होम\nअपने घर का Address cards की "
+  ],
+  [
+   "app",
+   "/studio/address/",
+   768,
+   0,
+   "🏠 Address Card\n← होम\nअपने घर का Address cards की "
+  ],
+  [
+   "app",
+   "/studio/address/",
+   1920,
+   0,
+   "🏠 Address Card\n← होम\nअपने घर का Address cards की "
+  ],
+  [
+   "app",
+   "/studio/reseller/",
+   320,
+   0,
+   "←\n🤝 रीसेलर पैनल\n🤝 LiveCard रीसेलर बनें\nअपने इलाक"
+  ],
+  [
+   "app",
+   "/studio/reseller/",
+   414,
+   0,
+   "←\n🤝 रीसेलर पैनल\n🤝 LiveCard रीसेलर बनें\nअपने इलाक"
+  ],
+  [
+   "app",
+   "/studio/reseller/",
+   1280,
+   0,
+   "←\n🤝 रीसेलर पैनल\n🤝 LiveCard रीसेलर बनें\nअपने इलाक"
+  ],
+  [
+   "app",
+   "/studio/reseller/",
+   1024,
+   0,
+   "←\n🤝 रीसेलर पैनल\n🤝 LiveCard रीसेलर बनें\nअपने इलाक"
+  ],
+  [
+   "app",
+   "/studio/reseller/",
+   360,
+   0,
+   "←\n🤝 रीसेलर पैनल\n🤝 LiveCard रीसेलर बनें\nअपने इलाक"
+  ],
+  [
+   "app",
+   "/studio/reseller/",
+   393,
+   0,
+   "←\n🤝 रीसेलर पैनल\n🤝 LiveCard रीसेलर बनें\nअपने इलाक"
+  ],
+  [
+   "app",
+   "/studio/reseller/",
+   1366,
+   0,
+   "←\n🤝 रीसेलर पैनल\n🤝 LiveCard रीसेलर बनें\nअपने इलाक"
+  ],
+  [
+   "app",
+   "/studio/reseller/",
+   390,
+   0,
+   "←\n🤝 रीसेलर पैनल\n🤝 LiveCard रीसेलर बनें\nअपने इलाक"
+  ],
+  [
+   "app",
+   "/studio/reseller/",
+   768,
+   0,
+   "←\n🤝 रीसेलर पैनल\n🤝 LiveCard रीसेलर बनें\nअपने इलाक"
+  ],
+  [
+   "app",
+   "/studio/reseller/",
+   1920,
+   0,
+   "←\n🤝 रीसेलर पैनल\n🤝 LiveCard रीसेलर बनें\nअपने इलाक"
+  ],
+  [
+   "app",
+   "/studio/waremind/",
+   414,
+   0,
+   "‹ एडमिन\n💬 अधूरे कार्ड · WhatsApp रिमाइंडर\n+\nहर बट"
+  ],
+  [
+   "app",
+   "/studio/waremind/",
+   320,
+   0,
+   "‹ एडमिन\n💬 अधूरे कार्ड · WhatsApp रिमाइंडर\n+\nहर बट"
+  ],
+  [
+   "app",
+   "/studio/waremind/",
+   1280,
+   0,
+   "‹ एडमिन\n💬 अधूरे कार्ड · WhatsApp रिमाइंडर\n+\nहर बट"
+  ],
+  [
+   "app",
+   "/studio/waremind/",
+   1024,
+   0,
+   "‹ एडमिन\n💬 अधूरे कार्ड · WhatsApp रिमाइंडर\n+\nहर बट"
+  ],
+  [
+   "app",
+   "/studio/waremind/",
+   393,
+   0,
+   "‹ एडमिन\n💬 अधूरे कार्ड · WhatsApp रिमाइंडर\n+\nइस पे"
+  ],
+  [
+   "app",
+   "/studio/waremind/",
+   360,
+   0,
+   "‹ एडमिन\n💬 अधूरे कार्ड · WhatsApp रिमाइंडर\n+\nहर बट"
+  ],
+  [
+   "app",
+   "/studio/waremind/",
+   390,
+   0,
+   "‹ एडमिन\n💬 अधूरे कार्ड · WhatsApp रिमाइंडर\n+\nहर बट"
+  ],
+  [
+   "app",
+   "/studio/waremind/",
+   1366,
+   0,
+   "‹ एडमिन\n💬 अधूरे कार्ड · WhatsApp रिमाइंडर\n+\nहर बट"
+  ],
+  [
+   "app",
+   "/studio/waremind/",
+   768,
+   0,
+   "‹ एडमिन\n💬 अधूरे कार्ड · WhatsApp रिमाइंडर\n+\nहर बट"
+  ],
+  [
+   "app",
+   "/studio/waremind/",
+   1920,
+   0,
+   "‹ एडमिन\n💬 अधूरे कार्ड · WhatsApp रिमाइंडर\n+\nहर बट"
+  ],
+  [
+   "app",
+   "/studio/store/",
+   320,
+   0,
+   "←\n🛒 मेरा मिनी स्टोर\nपहले अपना विज़िटिंग कार्ड बना"
+  ],
+  [
+   "app",
+   "/studio/store/",
+   414,
+   0,
+   "←\n🛒 मेरा मिनी स्टोर\nपहले अपना विज़िटिंग कार्ड बना"
+  ],
+  [
+   "app",
+   "/studio/store/",
+   1280,
+   0,
+   "←\n🛒 मेरा मिनी स्टोर\nपहले अपना विज़िटिंग कार्ड बना"
+  ],
+  [
+   "app",
+   "/studio/store/",
+   1024,
+   0,
+   "←\n🛒 मेरा मिनी स्टोर\nपहले अपना विज़िटिंग कार्ड बना"
+  ],
+  [
+   "app",
+   "/studio/store/",
+   360,
+   0,
+   "←\n🛒 मेरा मिनी स्टोर\nपहले अपना विज़िटिंग कार्ड बना"
+  ],
+  [
+   "app",
+   "/studio/store/",
+   393,
+   0,
+   "←\n🛒 मेरा मिनी स्टोर\nपहले अपना विज़िटिंग कार्ड बना"
+  ],
+  [
+   "app",
+   "/studio/store/",
+   390,
+   0,
+   "←\n🛒 मेरा मिनी स्टोर\nपहले अपना विज़िटिंग कार्ड बना"
+  ],
+  [
+   "app",
+   "/studio/store/",
+   1366,
+   0,
+   "←\n🛒 मेरा मिनी स्टोर\nपहले अपना विज़िटिंग कार्ड बना"
+  ],
+  [
+   "app",
+   "/studio/store/",
+   768,
+   0,
+   "←\n🛒 मेरा मिनी स्टोर\nपहले अपना विज़िटिंग कार्ड बना"
+  ],
+  [
+   "app",
+   "/studio/store/",
+   1920,
+   0,
+   "←\n🛒 मेरा मिनी स्टोर\nपहले अपना विज़िटिंग कार्ड बना"
+  ],
+  [
+   "app",
+   "/studio/siteins/",
+   414,
+   0,
+   "←\n📈 livecard.in इनसाइट्स\n+\nआज\n7 दिन\n30 दिन\n90 दिन"
+  ],
+  [
+   "app",
+   "/studio/siteins/",
+   320,
+   0,
+   "←\n📈 livecard.in इनसाइट्स\n+\nआज\n7 दिन\n30 दिन\n90 दिन"
+  ],
+  [
+   "app",
+   "/studio/siteins/",
+   1280,
+   0,
+   "←\n📈 livecard.in इनसाइट्स\n+\nआज\n7 दिन\n30 दिन\n90 दिन"
+  ],
+  [
+   "app",
+   "/studio/siteins/",
+   1024,
+   0,
+   "←\n📈 livecard.in इनसाइट्स\n+\nआज\n7 दिन\n30 दिन\n90 दिन"
+  ],
+  [
+   "app",
+   "/studio/siteins/",
+   360,
+   0,
+   "←\n📈 livecard.in इनसाइट्स\n+\nआज\n7 दिन\n30 दिन\n90 दिन"
+  ],
+  [
+   "app",
+   "/studio/siteins/",
+   393,
+   0,
+   "←\n📈 livecard.in इनसाइट्स\n+\nआज\n7 दिन\n30 दिन\n90 दिन"
+  ],
+  [
+   "app",
+   "/studio/siteins/",
+   390,
+   0,
+   "←\n📈 livecard.in इनसाइट्स\n+\nआज\n7 दिन\n30 दिन\n90 दिन"
+  ],
+  [
+   "app",
+   "/studio/siteins/",
+   1366,
+   0,
+   "←\n📈 livecard.in इनसाइट्स\n+\nआज\n7 दिन\n30 दिन\n90 दिन"
+  ],
+  [
+   "app",
+   "/studio/siteins/",
+   768,
+   0,
+   "←\n📈 livecard.in इनसाइट्स\n+\nआज\n7 दिन\n30 दिन\n90 दिन"
+  ],
+  [
+   "app",
+   "/studio/siteins/",
+   1920,
+   0,
+   "←\n📈 livecard.in इनसाइट्स\n+\nआज\n7 दिन\n30 दिन\n90 दिन"
+  ],
+  [
+   "app",
+   "/studio/nfc/",
+   414,
+   0,
+   "← Admin\n📲 LiveCard NFC\n\nयह हिस्सा सिर्फ़ एडमिन के"
+  ],
+  [
+   "app",
+   "/studio/nfc/",
+   320,
+   0,
+   "← Admin\n📲 LiveCard NFC\n\nयह हिस्सा सिर्फ़ एडमिन के"
+  ],
+  [
+   "app",
+   "/studio/nfc/",
+   1280,
+   0,
+   "← Admin\n📲 LiveCard NFC\n\nयह हिस्सा सिर्फ़ एडमिन के"
+  ],
+  [
+   "app",
+   "/studio/nfc/",
+   1024,
+   0,
+   "← Admin\n📲 LiveCard NFC\n\nयह हिस्सा सिर्फ़ एडमिन के"
+  ],
+  [
+   "app",
+   "/studio/nfc/",
+   360,
+   0,
+   "← Admin\n📲 LiveCard NFC\n\nयह हिस्सा सिर्फ़ एडमिन के"
+  ],
+  [
+   "app",
+   "/studio/nfc/",
+   393,
+   0,
+   "← Admin\n📲 LiveCard NFC\n\nयह हिस्सा सिर्फ़ एडमिन के"
+  ],
+  [
+   "app",
+   "/studio/nfc/",
+   390,
+   0,
+   "← Admin\n📲 LiveCard NFC\n\nयह हिस्सा सिर्फ़ एडमिन के"
+  ],
+  [
+   "app",
+   "/studio/nfc/",
+   1366,
+   0,
+   "← Admin\n📲 LiveCard NFC\n\nयह हिस्सा सिर्फ़ एडमिन के"
+  ],
+  [
+   "app",
+   "/studio/nfc/",
+   768,
+   0,
+   "← Admin\n📲 LiveCard NFC\n\nयह हिस्सा सिर्फ़ एडमिन के"
+  ],
+  [
+   "app",
+   "/studio/nfc/",
+   1920,
+   0,
+   "← Admin\n📲 LiveCard NFC\n\nयह हिस्सा सिर्फ़ एडमिन के"
+  ],
+  [
+   "app",
+   "/studio/editor/",
+   320,
+   0,
+   "←\nEditor\n↶\n↷\nSave\nThis design was not found.\n🤖 He"
+  ],
+  [
+   "app",
+   "/studio/editor/",
+   414,
+   0,
+   "←\nEditor\n↶\n↷\nSave\nThis design was not found.\n🤖 He"
+  ],
+  [
+   "app",
+   "/studio/editor/",
+   1280,
+   0,
+   "←\nEditor\n↶\n↷\nSave\nThis design was not found.\n🤖 He"
+  ],
+  [
+   "app",
+   "/studio/editor/",
+   1024,
+   0,
+   "←\nEditor\n↶\n↷\nSave\nThis design was not found.\n🤖 He"
+  ],
+  [
+   "app",
+   "/studio/editor/",
+   360,
+   0,
+   "←\nEditor\n↶\n↷\nSave\nThis design was not found.\n🤖 He"
+  ],
+  [
+   "app",
+   "/studio/editor/",
+   390,
+   0,
+   "←\nEditor\n↶\n↷\nSave\nThis design was not found.\n🤖 He"
+  ],
+  [
+   "app",
+   "/studio/editor/",
+   393,
+   0,
+   "←\nEditor\n↶\n↷\nSave\nThis design was not found.\n🤖 He"
+  ],
+  [
+   "app",
+   "/studio/editor/",
+   1366,
+   0,
+   "←\nEditor\n↶\n↷\nSave\nThis design was not found.\n🤖 He"
+  ],
+  [
+   "app",
+   "/studio/editor/",
+   1920,
+   0,
+   "←\nEditor\n↶\n↷\nSave\nThis design was not found.\n🤖 He"
+  ],
+  [
+   "app",
+   "/studio/editor/",
+   768,
+   0,
+   "←\nEditor\n↶\n↷\nSave\nThis design was not found.\n🤖 He"
+  ],
+  [
+   "app",
+   "/studio/apphome/",
+   320,
+   0,
+   "LiveCard\nडिजिटल विज़िटिंग कार्ड\n\nनाम, कॉल, WhatsAp"
+  ],
+  [
+   "app",
+   "/studio/apphome/",
+   1280,
+   0,
+   "LiveCard\nडिजिटल विज़िटिंग कार्ड\n\nनाम, कॉल, WhatsAp"
+  ],
+  [
+   "app",
+   "/studio/apphome/",
+   414,
+   0,
+   "LiveCard\nडिजिटल विज़िटिंग कार्ड\n\nनाम, कॉल, WhatsAp"
+  ],
+  [
+   "app",
+   "/studio/apphome/",
+   1024,
+   0,
+   "LiveCard\nडिजिटल विज़िटिंग कार्ड\n\nनाम, कॉल, WhatsAp"
+  ],
+  [
+   "app",
+   "/studio/apphome/",
+   360,
+   0,
+   "LiveCard\nडिजिटल विज़िटिंग कार्ड\n\nनाम, कॉल, WhatsAp"
+  ],
+  [
+   "app",
+   "/studio/apphome/",
+   1920,
+   0,
+   "LiveCard\nडिजिटल विज़िटिंग कार्ड\n\nनाम, कॉल, WhatsAp"
+  ],
+  [
+   "app",
+   "/studio/apphome/",
+   390,
+   0,
+   "LiveCard\nडिजिटल विज़िटिंग कार्ड\n\nनाम, कॉल, WhatsAp"
+  ],
+  [
+   "app",
+   "/studio/apphome/",
+   393,
+   0,
+   "LiveCard\nडिजिटल विज़िटिंग कार्ड\n\nनाम, कॉल, WhatsAp"
+  ],
+  [
+   "app",
+   "/studio/apphome/",
+   768,
+   0,
+   "LiveCard\nडिजिटल विज़िटिंग कार्ड\n\nनाम, कॉल, WhatsAp"
+  ],
+  [
+   "app",
+   "/studio/apphome/",
+   1366,
+   0,
+   "LiveCard\nडिजिटल विज़िटिंग कार्ड\n\nनाम, कॉल, WhatsAp"
+  ],
+  [
+   "adminapp",
+   "/studio/",
+   393,
+   0,
+   "LiveCard\n👤\n0\n🔔\n🛡️\n4\n👋 Welcome, Layout!\nYour Id"
+  ],
+  [
+   "adminapp",
+   "/studio/admin/",
+   393,
+   0,
+   "LiveCard · एडमिन\n🔔\n🛡️\n4\n🏠\n0\nग्राहक\n0\nप्रकाशित\n0"
+  ],
+  [
+   "adminapp",
+   "/studio/printers/",
+   393,
+   0,
+   "←\n🖨️ प्रिंटर वेंडर\nऑर्डर\n🔔\n🛡️\n4\n0\nसौंपने बाकी\n0"
+  ],
+  [
+   "adminapp",
+   "/studio/setup/",
+   393,
+   0,
+   "←\n⚙️ आपसे चाहिए\n🖨️ प्रिंटर\n⚙️ 6 में से 1 पूरे · 5"
+  ]
+ ]
+}
