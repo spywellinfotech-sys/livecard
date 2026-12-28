@@ -1,0 +1,40 @@
+name: tmp ME test
+on:
+  push:
+    branches: [tmp-me-test]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        ref: [main, fix-me-global]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: spywellinfotech-sys/SpyWell-InfoTech-website
+          ref: ${{ matrix.ref }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null
+      - run: |
+          cd public && (python3 -m http.server 8080 >/dev/null 2>&1 &) && sleep 2 && cd ..
+          cat > t.js <<'JS'
+          const { chromium, devices } = require('playwright');
+          (async () => {
+            const b = await chromium.launch(); let bad = 0;
+            for (const [nm, o] of [['phone', devices['Pixel 5']], ['pc', { viewport: { width: 1366, height: 800 } }]]) {
+              for (const p of ['/studio/', '/studio/setup/']) {
+                const ctx = await b.newContext(o), pg = await ctx.newPage(), errs = [];
+                pg.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 120)));
+                await pg.goto('http://localhost:8080' + p, { waitUntil: 'domcontentloaded' });
+                await pg.waitForTimeout(9000);
+                const me = await pg.evaluate(() => { try { return typeof window.ME } catch (e) { return 'err' } });
+                console.log(nm, p, 'url=' + pg.url(), 'window.ME=' + me, 'errors=' + JSON.stringify(errs));
+                if (errs.length) bad++;
+                await ctx.close();
+              }
+            }
+            await b.close(); console.log(bad ? 'FAIL' : 'PASS');
+          })();
+          JS
+          node t.js
