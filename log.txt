@@ -1,0 +1,14 @@
+1-good-code | final url: https://livecard.in/studio/view/?t=v&s=livecard&b=my7esrik | code in url: false | Original mark: 1 | scan rpc sent: 1 {"p_slug":"livecard","p_type":"visiting","p_o":"k28850b90","p_visitor":"qrtestvis1","p_device":"mobile","p_city":"QRTestCity","p_region":"QRTestRegion"}
+2-wrong-code | final url: https://livecard.in/studio/view/?t=v&s=livecard&b=my7esrik | code in url: false | Original mark: 0 | scan rpc sent: 1 {"p_slug":"livecard","p_type":"visiting","p_o":"k28850b91","p_visitor":"qrtestvis2","p_device":"mobile","p_city":"QRTestCity","p_region":"QRTestRegion"}
+3-no-code | final url: https://livecard.in/studio/view/?t=v&s=livecard&b=my7esrik | code in url: false | Original mark: 0 | scan rpc sent: 0 
+4-kit-nfc | final url: https://livecard.in/studio/activate/?t=4nwmwfp5cfp6tt&src=nfc | activate page: true
+5-kit-lck | final url: https://livecard.in/studio/activate/?t=4nwmwfp5cfp6tt&src=qr | activate page: true
+5b-kit-printed-QR | final url: https://livecard.in/studio/activate/?t=4nwmwfp5cfp6tt&src=qr | activate page: true
+5c-kit-nfc-write-link | final url: https://livecard.in/studio/activate/?t=2anr2k57k9p3cr&src=nfc | activate page: true
+LIVE /studio/lc-qr.js?v=20261228o 200 addO true
+LIVE /studio/lc-qrwarn.js?v=1 200 
+LIVE /studio/qrscan/ 200 
+LIVE /studio/ 200 warn tag true lcQrO true QR section true
+LIVE /studio/app/ 200 QR card true
+LIVE 404 forwards o: true
+ERRORS []
