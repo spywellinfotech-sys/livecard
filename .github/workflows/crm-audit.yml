@@ -1,0 +1,36 @@
+# CRM-tab audit (Dec 28 2026): fake-login screenshots of /studio/ tabs from a website-repo branch. Read only.
+name: CRM tab audit
+on:
+  push:
+    branches: [crm-audit]
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: pw-${{ runner.os }}-v1 }
+      - uses: actions/checkout@v4
+        with: { path: repo }
+      - uses: actions/checkout@v4
+        with:
+          repository: spywellinfotech-sys/SpyWell-InfoTech-website
+          path: site
+      - name: Switch site ref
+        run: cd site && R=$(cat ../repo/audit/ref) && git fetch -q --depth 1 origin "$R" && git checkout -q FETCH_HEAD && git log --oneline -1
+      - name: Run
+        run: |
+          mkdir out && cd out && npm init -y >/dev/null && npm install --no-save playwright >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          cp ../repo/audit/crm.js . && ROOT=../site/public node crm.js
+      - name: Publish
+        if: always()
+        run: |
+          cd out && mkdir -p pub && cp -r result.json shots pub/ 2>/dev/null || true
+          cd pub && git init -q && git config user.name "livecard-audit" && git config user.email "actions@users.noreply.github.com"
+          git checkout -q -b crm-audit-results && git add -A && git commit -q -m "audit $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" crm-audit-results
