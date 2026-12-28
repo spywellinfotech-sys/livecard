@@ -37,11 +37,11 @@ const log = (...a) => console.log(...a);
   await viewTest('2-wrong-code', VIEW + (LIVE ? '?' : '&') + 'o=' + BAD, 'qrtestvis2');
   await viewTest('3-no-code', VIEW, 'qrtestvis3');
   // kit / NFC links must stay as before (not activated kit -> activation page)
-  for (const k of [['4-kit-nfc', LIVE ? BASE + '/n/4nwmwfp5cfp6tt' : BASE + '/studio/nfc/r/?t=4nwmwfp5cfp6tt'], ['5-kit-lck', LIVE ? BASE + '/lckh4e6aha8' : BASE + '/studio/nfc/r/?t=lckh4e6aha8&q=1']]) {
+  for (const k of [['4-kit-nfc', LIVE ? BASE + '/n/4nwmwfp5cfp6tt' : BASE + '/studio/nfc/r/?t=4nwmwfp5cfp6tt'], ['5-kit-lck', LIVE ? BASE + '/lckh4e6aha8' : BASE + '/studio/nfc/r/?t=lckh4e6aha8&q=1'], ['5b-kit-printed-QR', BASE + (LIVE ? '/LCKH4E6AHA8' : '/studio/nfc/r/?t=lckh4e6aha8&q=1')], ['5c-kit-nfc-write-link', BASE + (LIVE ? '/LCK5QZWSFA3?n=1' : '/studio/nfc/r/?t=lck5qzwsfa3&n=1')]]) {
     const p = await page('qrtestkit');
     await p.goto(k[1], { waitUntil: 'domcontentloaded' }).catch(e => errs.push('goto ' + e.message));
     await p.waitForTimeout(6000);
-    log(k[0], '| final url:', p.url(), '| activate page:', /\/studio\/activate\/\?t=4nwmwfp5cfp6tt/.test(p.url()));
+    log(k[0], '| final url:', p.url(), '| activate page:', /\/studio\/activate\/\?t=(4nwmwfp5cfp6tt|2anr2k57k9p3cr)/.test(p.url()));
     await p.screenshot({ path: 'out/' + k[0] + '.png' }); await p.context().close();
   }
   if (!LIVE) {
