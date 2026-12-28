@@ -1,0 +1,11 @@
+logged out: login card visible = true
+LIVE mock app visible true
+LIVE home row true route true render v n/a
+LIVE render links ["https://t.me/abc_shop","https://x.com/abc","https://calendly.com/abc"]
+LIVE app v.json {"v":145}
+
+LIVE protools has wallet+widget boxes true true false
+LIVE setup has #gw true
+LIVE gw visible for logged-out mock (should be false) false widget (browser, should be false) false
+LIVE card page status 200
+ERRORS []
