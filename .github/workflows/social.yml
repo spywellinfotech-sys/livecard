@@ -1,0 +1,44 @@
+# LiveCard social auto-post runner (28 Dec 2026, John: "Post to SOCIAL MEDIA AUTOMATICALLY").
+# For users who connected their own Facebook Page / Instagram in LiveCard and switched auto-post ON, this makes the
+# day's post video (same renderer as the phone, livecard.in/studio/dp/render.html, headless Chrome here, so no load on
+# the LiveCard server) and hands it to the lc-social function, which posts it with the user's own token.
+# No stored secret: the function checks GitHub's OIDC token of this exact workflow on main.
+# Slots (IST): 8:05, 10:05, 13:05, 18:05. Each run also catches anyone due earlier who was missed.
+name: Social auto-post
+on:
+  schedule:
+    - cron: '35 2 * * *'
+    - cron: '35 4 * * *'
+    - cron: '35 7 * * *'
+    - cron: '35 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: social
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Who is due
+        id: check
+        run: node scripts/social-run.mjs check
+      - name: Restore browser
+        if: steps.check.outputs.n != '0'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-v1
+      - name: Make videos and post
+        if: steps.check.outputs.n != '0'
+        run: |
+          mkdir -p /tmp/sr && cd /tmp/sr && npm init -y >/dev/null && npm install --no-save playwright >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          cd "$GITHUB_WORKSPACE" && NODE_PATH=/tmp/sr/node_modules node scripts/social-run.mjs run
