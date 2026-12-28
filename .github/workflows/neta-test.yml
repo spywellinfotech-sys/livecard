@@ -1,4 +1,4 @@
-# Test run for the जनप्रतिनिधि पैक branch (website branch neta-pack): serves the site locally, opens pages at phone width with a mocked database, pushes results to branch neta-test-out.
+# Test run for the नेता जी पैक branch (website branch neta-pack): serves the site locally, opens pages at phone width with a mocked database, pushes results to branch neta-test-out.
 name: Neta pack test
 on:
   push:

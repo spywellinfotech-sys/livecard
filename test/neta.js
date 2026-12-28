@@ -13,5 +13,12 @@ const SITE = process.env.SITE || 'site/public', OUT = 'out', BASE = 'http://loca
       const fr = new FileReader(); return await new Promise(r => { fr.onload = () => r(fr.result); fr.readAsDataURL(bl); }); }, sq);
     fs.writeFileSync(OUT + '/poster-' + (sq ? 'sq' : 'a4') + '.jpg', Buffer.from(d.split(',')[1], 'base64'));
   }
+  R.jansevaTitle = await pg.evaluate(() => document.title + ' | ' + document.body.innerText.slice(0, 400));
+  R.jansevaOld = await pg.evaluate(() => document.body.innerText.indexOf('जनप्रतिनिधि') >= 0);
+  await pg.goto(BASE + '/dyname/netaji/', { waitUntil: 'domcontentloaded' }); await pg.waitForTimeout(3500);
+  R.netaji = await pg.evaluate(() => ({ t: document.title, h: (document.querySelector('h1') || {}).innerText, old: document.body.innerText.indexOf('जनप्रतिनिधि') >= 0, ov: document.documentElement.scrollWidth > innerWidth + 2, cta: [...document.querySelectorAll('a')].filter(a => /go=neta/.test(a.href)).length }));
+  await pg.screenshot({ path: OUT + '/netaji.png', fullPage: false });
+  await pg.goto(BASE + '/dyname/janpratinidhi/?x=1', { waitUntil: 'domcontentloaded' }); await pg.waitForTimeout(2500);
+  R.redirect = pg.url();
   R.errs = errs; await b.close(); fs.writeFileSync(OUT + '/result.json', JSON.stringify(R, null, 1)); console.log(JSON.stringify(R));
 })();
