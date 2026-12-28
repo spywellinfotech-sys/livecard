@@ -35,6 +35,10 @@ const MOCK = [{ id: 1, slug: 'lc9999999', status: 'published', content_json: { f
     console.log('LIVE home row', hp.includes('id="c-pt"'), 'route', hp.includes("gq==='protools'"), 'render v', /render\.js\?v=20261228pt/.test(hp) || 'n/a');
     const r = await p.evaluate(async () => { await new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/studio/render.js?v=20261228pt'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); const d = document.createElement('div'); document.body.prepend(d); StudioRender.render(d, 'visiting', { layout: 'band', palette: { ac: '#8b1a2b', bg: '#fdf6e8', fg: '#2b1a14' } }, { fields: { name: 'Test', mobile: '9876543210', telegram: '@abc_shop', xhandle: 'abc', booking: 'calendly.com/abc' } }, { demo: true }); return [...d.querySelectorAll('a')].map(a => a.href).filter(h => /t\.me|x\.com|calendly/.test(h)); });
     console.log('LIVE render links', JSON.stringify(r));
+    const vj = await (await p.request.get(BASE + '/app/v.json?t=' + Date.now())).text(); console.log('LIVE app v.json', vj);
+    const ph = await (await p.request.get(BASE + '/studio/protools/')).text(); console.log('LIVE protools has wallet+widget boxes', ph.includes('id="gw"'), ph.includes('id="wd"'), ph.includes('pt.js?v=3'));
+    const sh = await (await p.request.get(BASE + '/studio/setup/')).text(); console.log('LIVE setup has #gw', sh.includes("id:'gw'"));
+    console.log('LIVE gw visible for logged-out mock (should be false)', await p.isVisible('#gw'), 'widget (browser, should be false)', await p.isVisible('#wd'));
     const v = await p.request.get(BASE + '/v/LC9999999'); console.log('LIVE card page status', v.status());
     console.log('ERRORS', JSON.stringify(errs, null, 1)); await b.close(); return;
   }
