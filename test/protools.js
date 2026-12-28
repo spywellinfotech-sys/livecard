@@ -24,7 +24,20 @@ const MOCK = [{ id: 1, slug: 'lc9999999', status: 'published', content_json: { f
   console.log('logged out: login card visible =', await p.isVisible('#login'));
   await p.screenshot({ path: 'out/1-loggedout.png' });
   await p.close();
-  if (LIVE) { console.log('ERRORS', JSON.stringify(errs, null, 1)); await b.close(); return; }
+  if (LIVE) {
+    p = await page(true);
+    await p.goto(BASE + '/studio/protools/', { waitUntil: 'networkidle' });
+    await p.waitForFunction(() => window.__ptReady, null, { timeout: 20000 }).catch(e => errs.push('ready ' + e.message));
+    console.log('LIVE mock app visible', await p.isVisible('#app'));
+    await p.click('.tab[data-t="wp"]'); await p.waitForTimeout(800); await p.screenshot({ path: 'out/L-wp.png', fullPage: true });
+    await p.click('.tab[data-t="bg"]'); await p.waitForTimeout(800); await p.screenshot({ path: 'out/L-bg.png' });
+    const hp = await (await p.request.get(BASE + '/studio/')).text();
+    console.log('LIVE home row', hp.includes('id="c-pt"'), 'route', hp.includes("gq==='protools'"), 'render v', /render\.js\?v=20261228pt/.test(hp) || 'n/a');
+    const r = await p.evaluate(async () => { await new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/studio/render.js?v=20261228pt'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); const d = document.createElement('div'); document.body.prepend(d); StudioRender.render(d, 'visiting', { layout: 'band', palette: { ac: '#8b1a2b', bg: '#fdf6e8', fg: '#2b1a14' } }, { fields: { name: 'Test', mobile: '9876543210', telegram: '@abc_shop', xhandle: 'abc', booking: 'calendly.com/abc' } }, { demo: true }); return [...d.querySelectorAll('a')].map(a => a.href).filter(h => /t\.me|x\.com|calendly/.test(h)); });
+    console.log('LIVE render links', JSON.stringify(r));
+    const v = await p.request.get(BASE + '/v/LC9999999'); console.log('LIVE card page status', v.status());
+    console.log('ERRORS', JSON.stringify(errs, null, 1)); await b.close(); return;
+  }
   // 2) mocked card
   p = await page(true);
   await p.goto(BASE + '/studio/protools/', { waitUntil: 'networkidle' });
