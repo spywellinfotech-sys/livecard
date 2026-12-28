@@ -28,7 +28,7 @@ const devs = (process.env.DEVS || 'phone,app,pc').split(',');
     if (dv === 'app') await ctx.addInitScript(() => { window.ViNative = window.ViNative || { versionCode: function () { return 999 } }; });
     // never let a test page talk to Razorpay / payment / mail endpoints
     await ctx.route(/checkout\.razorpay\.com|api\.razorpay\.com/, (r) => r.abort());
-    const list = [...pages].filter((p) => dv === 'phone' || !/printer|admin|setup|qrscan|kits|partners|dailyposts|socialpost|carddesigns/.test(p));
+    const list = [...pages].filter((p) => dv === 'phone' || (!/printer|admin|setup|qrscan|kits|partners|dailyposts|socialpost|carddesigns|digital-visiting-card-|blog/.test(p) && (dv === 'app' ? /^\/studio\/|^\/v\//.test(p) : !/^\/studio\/./.test(p))));
     for (const p of list) {
       const pg = await ctx.newPage(), errs = [], bad = [], cons = [];
       pg.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 160)));
