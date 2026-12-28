@@ -32,6 +32,15 @@ jobs:
           cp ../repo/test/qrscan.js . && M="${{ github.event.head_commit.message }}"; L=""; case "$M" in live*) L=live;; esac
           SITE=../site/public LIVE="$L" GOOD="${M##* }" timeout 900 node qrscan.js > log.txt 2>&1 || true
           tail -c 6000 log.txt
+      - name: Printer PDF QR check (test function)
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y poppler-utils >/dev/null 2>&1 || true
+          cd t && npm install --no-save jsqr pngjs >/dev/null && cp ../repo/test/pdfqr.js . && mkdir -p out
+          F=https://rxhanrtoaplwphmwpgqg.supabase.co/functions/v1/lc-print-qrtest
+          curl -s -o st.pdf "$F?catalog=sample&k=sticker"; curl -s -o cd.pdf "$F?catalog=sample"
+          pdftoppm -r 200 -png st.pdf out/pdf-sticker; pdftoppm -r 300 -png cd.pdf out/pdf-card
+          node pdfqr.js out/pdf-*.png | tee pdf.txt; cat pdf.txt >> log.txt
       - name: Push results
         run: |
           cd t && mkdir -p res && (cp -r out/* res/ 2>/dev/null || true) && cp log.txt res/

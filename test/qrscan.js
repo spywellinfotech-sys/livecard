@@ -95,7 +95,7 @@ const log = (...a) => console.log(...a);
     const src = fs.readFileSync(path.join(SITE, 'studio/index.html'), 'utf8');
     function fn(name) { const i = src.indexOf('function ' + name + '('); if (i < 0) return ''; let d = 0, j = src.indexOf('{', i); for (let k = j; k < src.length; k++) { if (src[k] === '{') d++; else if (src[k] === '}') { d--; if (!d) return src.slice(i, k + 1); } } return ''; }
     const clk = (/var CLK=\{[^}]*\}/.exec(src) || ['var CLK={}'])[0];
-    const code = ['mk', 'mtile', 'ring', 'hbar', 'drawIns'].map(fn).join('\n') + '\n' + clk + ';';
+    const code = "var RC='#d4141c',RTR='#f3dcdb';\n" + ['mk', 'mtile', 'ring', 'hbar', 'drawIns'].map(fn).join('\n') + '\n' + clk + ';';
     const ip = await page('');
     await ip.route(BASE + '/__i.html', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{--mut:#7a6a6a}.k{color:#7a6a6a;font-size:12px}body{font-family:sans-serif;background:#fff7f6;padding:10px}</style></head><body><div id="b"></div></body></html>' }));
     await ip.goto(BASE + '/__i.html');
