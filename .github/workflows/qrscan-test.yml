@@ -1,0 +1,39 @@
+# Test run for the LiveCard original QR code (website branch qrscan). Commit message "live" tests livecard.in instead. Results -> branch qrscan-test-out.
+name: QR scan test
+on:
+  push:
+    branches: [qrscan-test]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - uses: actions/checkout@v4
+        with:
+          repository: spywellinfotech-sys/SpyWell-InfoTech-website
+          ref: ${{ startsWith(github.event.head_commit.message, 'live') && 'main' || 'qrscan' }}
+          path: site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-v1
+      - name: Run
+        run: |
+          mkdir t && cd t && npm init -y >/dev/null && npm install --no-save playwright http-server >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          (npx http-server ../site/public -p 8080 -s -c-1 &) ; sleep 3
+          cp ../repo/test/qrscan.js . && M="${{ github.event.head_commit.message }}"; L=""; case "$M" in live*) L=live;; esac
+          SITE=../site/public LIVE="$L" GOOD="${M#live }" timeout 900 node qrscan.js > log.txt 2>&1 || true
+          tail -c 6000 log.txt
+      - name: Push results
+        run: |
+          cd t && mkdir -p res && (cp -r out/* res/ 2>/dev/null || true) && cp log.txt res/
+          cd res && git init -q && git checkout -q -b qrscan-test-out && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm "qrscan test $GITHUB_RUN_ID"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" qrscan-test-out
