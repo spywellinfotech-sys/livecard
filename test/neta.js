@@ -5,8 +5,8 @@ const SB = 'https://rxhanrtoaplwphmwpgqg.supabase.co', BUCKET = SB + '/storage/v
 const PHOTO = fs.readFileSync(path.join(SITE, 'studio/livecard-mark.png'));
 const ROW = { slug: 'nt-test', user_id: 'u-test', template_id: null, product_type: 'visiting', title: 'टेस्ट', status: 'published',
   content_json: { fields: { name: 'सुरेश चंद', designation: 'ग्राम प्रधान', business: 'ग्राम पंचायत रामपुर, सहारनपुर', mobile: '9876543210', whatsapp: '9876543210', about: 'पिछले 10 साल से गाँव की सेवा में।', achievements: 'गाँव में पक्की सड़क बनवाई\nपानी की नई टंकी लगवाई\nस्कूल में शौचालय', address: 'पंचायत भवन, रामपुर', city: 'सहारनपुर', since: '2015' },
-    services: ['पेंशन फ़ॉर्म में मदद | हर सोमवार', 'राशन कार्ड'], highlights: ['हर घर नल', 'साफ़ गलियाँ'], style: { kind: 'neta' }, images: { photo: { url: BUCKET + 'test/p.png', size: 108, pos: 50 }, g1: { url: BUCKET + 'test/g1.png', size: 0, pos: 50 } } } };
-const BIZ = JSON.parse(JSON.stringify(ROW)); BIZ.slug = 'biz-test'; BIZ.content_json.style = {}; BIZ.content_json.fields.business = 'शर्मा इलेक्ट्रॉनिक्स';
+    services: ['पेंशन फ़ॉर्म में मदद | हर सोमवार', 'राशन कार्ड'], highlights: ['हर घर नल', 'साफ़ गलियाँ'], style: { kind: 'neta', site: true }, images: { photo: { url: BUCKET + 'test/p.png', size: 108, pos: 50 }, g1: { url: BUCKET + 'test/g1.png', size: 0, pos: 50 } } } };
+const BIZ = JSON.parse(JSON.stringify(ROW)); BIZ.slug = 'biz-test'; BIZ.content_json.style = { site: true }; BIZ.content_json.fields.business = 'शर्मा इलेक्ट्रॉनिक्स';
 const R = { pages: {} };
 async function mock(ctx) {
   await ctx.route(SB + '/rest/v1/**', async (rt) => {
