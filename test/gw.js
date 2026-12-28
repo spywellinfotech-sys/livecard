@@ -23,6 +23,19 @@ const MOCK = [{ id: '11111111-1111-1111-1111-111111111111', slug: 'lc9999999', s
   await p.selectOption('#pick', '1'); await p.waitForTimeout(600); await p.click('#gw-b'); await p.waitForTimeout(300);
   console.log('draft msg:', await p.textContent('#gw-m'));
   await p.close();
+  // 2b) widget in the app (mocked ViNative)
+  p = await pg(m => { window.__PT_MOCK = m; window.__WD = []; window.ViNative = { isPlay: () => false, versionCode: () => 99999, isAdminApp: () => false, setWidget: (b, n, u) => { window.__WD.push([b.length, n, u]); return true; }, pinWidget: () => true, widgetCount: () => 1 }; }, MOCK);
+  await p.goto(BASE + '/studio/protools/', { waitUntil: 'networkidle' }); await p.waitForFunction(() => window.__ptReady, null, { timeout: 15000 }).catch(e => errs.push('ready3')); await p.waitForTimeout(800);
+  console.log('widget box visible', await p.isVisible('#wd'), 'auto refresh calls', JSON.stringify(await p.evaluate(() => window.__WD.map(x => [x[0] > 5000, x[1], x[2]]))));
+  await p.click('#wd-b'); await p.waitForTimeout(300);
+  console.log('widget msg', await p.textContent('#wd-m'));
+  const png = await p.evaluate(() => { const c = document.createElement('canvas'); return null; });
+  await p.screenshot({ path: 'out/wd-protools.png' });
+  await p.close();
+  p = await pg(m => { window.__PT_MOCK = m; }, MOCK);
+  await p.goto(BASE + '/studio/protools/', { waitUntil: 'networkidle' }); await p.waitForTimeout(2000);
+  console.log('browser: widget box visible', await p.isVisible('#wd'));
+  await p.close();
   // 3) setup page with a mocked admin session and mocked database
   const SET = [];
   p = await pg(() => { localStorage.setItem('spywell-studio-auth', JSON.stringify({ access_token: 'x.y.z', refresh_token: 'r', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, token_type: 'bearer', user: { id: 'u1', email: 'a@b.c', aud: 'authenticated', role: 'authenticated' } })); });
