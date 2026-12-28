@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: spywellinfotech-sys/SpyWell-InfoTech-website
-          ref: ${{ github.event.head_commit.message == 'live' && 'main' || github.event.head_commit.message == 'cardlinks' && 'cardlinks' || 'protools' }}
+          ref: ${{ github.event.head_commit.message == 'live' && 'main' || github.event.head_commit.message == 'cardlinks' && 'cardlinks' || github.event.head_commit.message == 'gw' && 'gwallet' || 'protools' }}
           path: site
       - uses: actions/setup-node@v4
         with:
@@ -29,7 +29,7 @@ jobs:
           mkdir t && cd t && npm init -y >/dev/null && npm install --no-save playwright http-server >/dev/null
           npx playwright install --with-deps chromium >/dev/null
           (npx http-server ../site/public -p 8080 -s -c-1 &) ; sleep 3
-          cp ../repo/test/*.js . && T="${{ github.event.head_commit.message }}"; if [ "$T" = cardlinks ]; then SITE=../site/public timeout 600 node cardlinks.js > log.txt 2>&1 || true; else SITE=../site/public LIVE="$T" timeout 900 node protools.js > log.txt 2>&1 || true; fi
+          cp ../repo/test/*.js . && T="${{ github.event.head_commit.message }}"; if [ "$T" = cardlinks ]; then SITE=../site/public timeout 600 node cardlinks.js > log.txt 2>&1 || true; elif [ "$T" = gw ]; then SITE=../site/public timeout 600 node gw.js > log.txt 2>&1 || true; else SITE=../site/public LIVE="$T" timeout 900 node protools.js > log.txt 2>&1 || true; fi
           tail -c 4000 log.txt
       - name: Push results
         run: |
