@@ -30,7 +30,7 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null
           (npx http-server ../site/public -p 8080 -s -c-1 &) ; sleep 3
           cp ../repo/test/qrscan.js . && M="${{ github.event.head_commit.message }}"; L=""; case "$M" in live*) L=live;; esac
-          SITE=../site/public LIVE="$L" GOOD="${M#live }" timeout 900 node qrscan.js > log.txt 2>&1 || true
+          SITE=../site/public LIVE="$L" GOOD="${M##* }" timeout 900 node qrscan.js > log.txt 2>&1 || true
           tail -c 6000 log.txt
       - name: Push results
         run: |
