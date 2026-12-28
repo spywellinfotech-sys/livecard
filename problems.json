@@ -1,0 +1,185 @@
+[
+ {
+  "dv": "phone",
+  "p": "/studio/app/",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-buycard.js?v=72584800e1",
+   "FAIL /studio/lc-reseller.js?v=046ad729fd"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "LiveCard 📲 Get app 🆓 Make your free digital card Start with Google in 1 tap. New or old account, both start here. Google बटन काम नहीं कर र",
+  "err": ""
+ },
+ {
+  "dv": "phone",
+  "p": "/studio/appauth/",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-playinvite.js?v=47adf52ab8"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "LiveCard 📲 Get app 🆓 Make your free digital card Start with Google in 1 tap. New or old account, both start here. Google बटन काम नहीं कर र",
+  "err": ""
+ },
+ {
+  "dv": "phone",
+  "p": "/glogin/",
+  "st": 200,
+  "errs": [],
+  "bad": [],
+  "cons": [
+   "[GSI_LOGGER]: FedCM get() rejects with TypeError: Failed to execute 'get' on 'CredentialsContainer': Failed to read the 'identity' property from 'CredentialRequ"
+  ],
+  "wide": false,
+  "txt": "LiveCard Google से लॉगिन करें नीचे अपना Google खाता चुनें। Google बटन नहीं दिख रहा? यहाँ दबाएँ Follow LiveCard: Facebook·Instagram·YouTube",
+  "err": ""
+ },
+ {
+  "dv": "phone",
+  "p": "/online-store/",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-waicon.js?v=c1c8b4b815"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "LiveCard Login 🎉 FREE right now Your business's own Online Store — ready in 5 minutes Add your products, share one link on WhatsApp, and st",
+  "err": ""
+ },
+ {
+  "dv": "app",
+  "p": "/v/livecard",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-waicon.js"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "🌐 Language हिन्दी English ਪੰਜਾਬੀ मराठी ગુજરાતી اردو 📶 LiveCard.in Your Live World LiveCard.in Digital Visiting Card, Mini Website, PVC & N",
+  "err": ""
+ },
+ {
+  "dv": "app",
+  "p": "/v/LC9999999",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-waicon.js"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "🌐 Language हिन्दी English ਪੰਜਾਬੀ मराठी ગુજરાતી اردو 📶 Balesh Dhiman Manager SpyWell InfoTech Software, Mobile Apps and Website development",
+  "err": ""
+ },
+ {
+  "dv": "app",
+  "p": "/studio/app/",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-waicon.js?v=c1c8b4b815"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "LiveCard 🆓 Make your free digital card Start with Google in 1 tap. New or old account, both start here. 🔐 Log in with Google 🔒 We only ta",
+  "err": ""
+ },
+ {
+  "dv": "app",
+  "p": "/studio/greeting/",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/dp/tabs.js?v=205fc36982"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "LiveCard 🆓 Make your free digital card Start with Google in 1 tap. New or old account, both start here. 🔐 Log in with Google 🔒 We only ta",
+  "err": ""
+ },
+ {
+  "dv": "app",
+  "p": "/followup/",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-waicon.js?v=c1c8b4b815"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "LiveCard Login Home › Mini CRM LiveCard CRM: leads, follow-ups and reminders on your phone A simple, free CRM for business owners, agents an",
+  "err": ""
+ },
+ {
+  "dv": "app",
+  "p": "/janpratinidhi/",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-waicon.js?v=c1c8b4b815"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "LiveCard लॉगिन नेता जी पैक जनता से जुड़े रहें, एक लिंक में विधायक, सांसद, पार्षद, ग्राम प्रधान, ब्लॉक प्रमुख, समाजसेवी: आपका परिचय, किए गए क",
+  "err": ""
+ },
+ {
+  "dv": "pc",
+  "p": "/studio/app/",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-waicon.js?v=c1c8b4b815"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "LiveCard 📲 Install 🆓 Make your free digital card Start with Google in 1 tap. New or old account, both start here. Google बटन काम नहीं कर र",
+  "err": ""
+ },
+ {
+  "dv": "pc",
+  "p": "/studio/refer/",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-waicon.js?v=c1c8b4b815"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "LiveCard 📲 Install 🆓 Make your free digital card Start with Google in 1 tap. New or old account, both start here. Google बटन काम नहीं कर र",
+  "err": ""
+ },
+ {
+  "dv": "pc",
+  "p": "/followup/",
+  "st": 200,
+  "errs": [],
+  "bad": [
+   "FAIL /studio/lc-waicon.js?v=c1c8b4b815"
+  ],
+  "cons": [],
+  "wide": false,
+  "txt": "LiveCard Login Home › Mini CRM LiveCard CRM: leads, follow-ups and reminders on your phone A simple, free CRM for business owners, agents an",
+  "err": ""
+ },
+ {
+  "dv": "pc",
+  "p": "/glogin/",
+  "st": 200,
+  "errs": [],
+  "bad": [],
+  "cons": [
+   "[GSI_LOGGER]: FedCM get() rejects with TypeError: Failed to execute 'get' on 'CredentialsContainer': Failed to read the 'identity' property from 'CredentialRequ"
+  ],
+  "wide": false,
+  "txt": "LiveCard Google से लॉगिन करें नीचे अपना Google खाता चुनें। Google बटन नहीं दिख रहा? यहाँ दबाएँ Follow LiveCard: Facebook·Instagram·YouTube",
+  "err": ""
+ }
+]
