@@ -29,10 +29,10 @@ jobs:
           mkdir t && cd t && npm init -y >/dev/null && npm install --no-save playwright http-server >/dev/null
           npx playwright install --with-deps chromium >/dev/null
           (npx http-server ../site/public -p 8080 -s -c-1 &) ; sleep 3
-          SITE=../site/public node ../repo/test/neta.js > log.txt 2>&1 || true
+          cp ../repo/test/neta.js . && SITE=../site/public timeout 1200 node neta.js > log.txt 2>&1 || true
           tail -c 3000 log.txt
       - name: Push results
         run: |
-          cd t && mkdir -p res && cp -r out/* res/ 2>/dev/null; cp log.txt res/
+          cd t && mkdir -p res && (cp -r out/* res/ 2>/dev/null || true) && cp log.txt res/
           cd res && git init -q && git checkout -q -b neta-test-out && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm "neta test $GITHUB_RUN_ID"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" neta-test-out
