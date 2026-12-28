@@ -11,11 +11,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with:
+          node-version: 20
       - uses: actions/cache@v4
-        with: { path: ~/.cache/ms-playwright, key: pw-${{ runner.os }}-v1 }
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-v1
       - uses: actions/checkout@v4
-        with: { path: repo }
+        with:
+          path: repo
       - uses: actions/checkout@v4
         with:
           repository: spywellinfotech-sys/SpyWell-InfoTech-website
